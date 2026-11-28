@@ -1,0 +1,19 @@
+{
+  "name": "sentinel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SENTINEL — offline-first bilingual PWA for small business cybersecurity management",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.cjs",
+    "gate": "node scripts/quality-gate.mjs",
+    "icons": "node scripts/make-icons.cjs",
+    "check": "npm run gate && npm test && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
