@@ -24,7 +24,7 @@ PASS  version consistent (package, index meta, asset query, sw, data.js)  [1.0.1
 PASS  service worker precaches every shipped asset
 PASS  service worker references only existing files
 PASS  every literal i18n key used exists in FR and EN
-PASS  size budget js total ≤ 125000 B  [123400 B]
+PASS  size budget js total ≤ 125000 B  [123431 B]
 PASS  size budget css ≤ 40000 B  [30413 B]
 PASS  size budget index.html ≤ 16000 B  [9139 B]
 PASS  size budget icons ≤ 120000 B  [77556 B]

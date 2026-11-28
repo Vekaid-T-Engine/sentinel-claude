@@ -79,7 +79,7 @@ export function dashboard(root) {
       ? h('p', { class: 'muted', text: t('dash.completionNone') })
       : h('div', { class: 'progress-wrap' },
         h('progress', { max: 100, value: sum.tasks.completion, 'aria-labelledby': 'prog-title prog-text' }),
-        h('p', { id: 'prog-text', class: 'num', text: t('dash.completionValue', { done: sum.tasks.done, total: sum.tasks.total, pct: sum.tasks.completion }) }))));
+        h('p', { id: 'prog-text', class: 'num', text: t('dash.completionValue', { n: sum.tasks.done, total: sum.tasks.total, pct: sum.tasks.completion }) }))));
   grid.append(side);
   root.append(grid);
 }
@@ -428,7 +428,7 @@ export function reportModel(now = new Date()) {
       [t('dash.incidents'), sum.incidents.open, t('dash.incidentsSevere', { n: sum.incidents.openHighOrCritical })],
       [t('dash.tasks'), sum.tasks.open, t('dash.tasksOverdue', { n: sum.tasks.overdue })],
       [t('dash.completion'), sum.tasks.completion === null ? '—' : `${sum.tasks.completion} %`,
-        sum.tasks.completion === null ? t('dash.completionNone') : t('dash.completionValue', { done: sum.tasks.done, total: sum.tasks.total, pct: sum.tasks.completion })],
+        sum.tasks.completion === null ? t('dash.completionNone') : t('dash.completionValue', { n: sum.tasks.done, total: sum.tasks.total, pct: sum.tasks.completion })],
     ],
     sections: [
       [t('report.topRisks'), [t('report.colScore'), t('report.colLevel'), t('report.colItem'), t('report.colStatus'), t('report.colOwner')],

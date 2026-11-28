@@ -58,5 +58,8 @@ test('language detection and interpolation', () => {
   setLang('fr');
   assert.equal(t('risks.score', { score: 12 }), 'Score 12 / 25');
   assert.equal(t('missing.key'), 'missing.key');
+  assert.equal(t('dash.completionValue', { n: 1, total: 5, pct: 20 }), '1 tâche terminée sur 5 (20 %)');
+  assert.equal(t('dash.completionValue', { n: 0, total: 5, pct: 0 }), '0 tâche terminée sur 5 (0 %)');
+  assert.equal(t('dash.completionValue', { n: 2, total: 5, pct: 40 }), '2 tâches terminées sur 5 (40 %)');
   setLang('en');
 });

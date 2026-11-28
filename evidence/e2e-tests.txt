@@ -6,133 +6,133 @@ TAP version 13
 # Subtest: axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
 ok 1 - axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
   ---
-  duration_ms: 11653.038008
+  duration_ms: 11353.028894
   type: 'test'
   ...
 # Subtest: keyboard: skip link, focus on navigation, dialog focus trap and return
 ok 2 - keyboard: skip link, focus on navigation, dialog focus trap and return
   ---
-  duration_ms: 599.117858
+  duration_ms: 630.399272
   type: 'test'
   ...
 # Subtest: French / English switching updates content, lang attribute and persists
 ok 3 - French / English switching updates content, lang attribute and persists
   ---
-  duration_ms: 1032.592451
+  duration_ms: 1003.556388
   type: 'test'
   ...
 # Subtest: reduced motion disables animations and transitions
 ok 4 - reduced motion disables animations and transitions
   ---
-  duration_ms: 620.728546
+  duration_ms: 627.839993
   type: 'test'
   ...
 # Subtest: CRUD persists across reload, with confirmation on delete
 ok 5 - CRUD persists across reload, with confirmation on delete
   ---
-  duration_ms: 2560.994073
+  duration_ms: 2628.838831
   type: 'test'
   ...
 # Subtest: invalid input is rejected inline and nothing is stored
 ok 6 - invalid input is rejected inline and nothing is stored
   ---
-  duration_ms: 1003.61099
+  duration_ms: 1084.295545
   type: 'test'
   ...
 # Subtest: malicious text is rendered inert everywhere
 ok 7 - malicious text is rendered inert everywhere
   ---
-  duration_ms: 1398.742604
+  duration_ms: 1400.165893
   type: 'test'
   ...
 # Subtest: risk score boundaries shown in the form and on cards
 ok 8 - risk score boundaries shown in the form and on cards
   ---
-  duration_ms: 3145.464614
+  duration_ms: 3153.44595
   type: 'test'
   ...
 # Subtest: remediation task can be marked done and dashboard counts update
 ok 9 - remediation task can be marked done and dashboard counts update
   ---
-  duration_ms: 1021.648424
+  duration_ms: 1003.50396
   type: 'test'
   ...
 # Subtest: linked records stay consistent through edits and deletions
 ok 10 - linked records stay consistent through edits and deletions
   ---
-  duration_ms: 3689.710571
+  duration_ms: 3739.990283
   type: 'test'
   ...
 # Subtest: backup round-trip and invalid backups leave data unchanged
 ok 11 - backup round-trip and invalid backups leave data unchanged
   ---
-  duration_ms: 5733.732602
+  duration_ms: 5727.607351
   type: 'test'
   ...
 # Subtest: no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
 ok 12 - no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
   ---
-  duration_ms: 38445.66111
+  duration_ms: 38272.70736
   type: 'test'
   ...
 # Subtest: dark theme and French screenshots (evidence)
 ok 13 - dark theme and French screenshots (evidence)
   ---
-  duration_ms: 6173.288088
+  duration_ms: 6132.576234
   type: 'test'
   ...
 # Subtest: manifest and icons are valid and served
 ok 14 - manifest and icons are valid and served
   ---
-  duration_ms: 324.599188
+  duration_ms: 323.274345
   type: 'test'
   ...
 # Subtest: works offline after first successful load (service worker), data intact
 ok 15 - works offline after first successful load (service worker), data intact
   ---
-  duration_ms: 2235.349928
+  duration_ms: 2192.1548
   type: 'test'
   ...
 # Subtest: security headers served by the local server; no third-party requests
 ok 16 - security headers served by the local server; no third-party requests
   ---
-  duration_ms: 682.61682
+  duration_ms: 681.033676
   type: 'test'
   ...
 # Subtest: printable report: print stylesheet hides app chrome; PDF and Markdown generated
 ok 17 - printable report: print stylesheet hides app chrome; PDF and Markdown generated
   ---
-  duration_ms: 1670.597455
+  duration_ms: 1589.527201
   type: 'test'
   ...
 # Subtest: [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
 ok 18 - [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
   ---
-  duration_ms: 31216.161636
+  duration_ms: 31224.578415
   type: 'test'
   ...
 # Subtest: [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
 ok 19 - [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
   ---
-  duration_ms: 773.5455
+  duration_ms: 804.216747
   type: 'test'
   ...
 # Subtest: [R4] "Mark done" keeps keyboard focus on the same record
 ok 20 - [R4] "Mark done" keeps keyboard focus on the same record
   ---
-  duration_ms: 670.373064
+  duration_ms: 644.894034
   type: 'test'
   ...
 # Subtest: [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
 ok 21 - [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
   ---
-  duration_ms: 316.736216
+  duration_ms: 310.570621
   type: 'test'
   ...
 # Subtest: [R8] a save in another tab never wipes text being typed; it is applied on blur
 ok 22 - [R8] a save in another tab never wipes text being typed; it is applied on blur
   ---
-  duration_ms: 1320.468598
+  duration_ms: 1294.80189
   type: 'test'
   ...
 1..22
@@ -143,4 +143,4 @@ ok 22 - [R8] a save in another tab never wipes text being typed; it is applied o
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 117486.72237
+# duration_ms 117007.089637
