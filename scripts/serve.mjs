@@ -1,6 +1,7 @@
 // Local static server for development and tests (127.0.0.1 only). Sends the security headers
 // recommended for production hosting (see SECURITY.md) so they can be verified passively.
 import http from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,9 +44,15 @@ export function createServer() {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Not found');
         return;
       }
-      const body = await readFile(file);
+      let body = await readFile(file);
       const cache = rel === 'sw.js' || rel === 'index.html' ? 'no-cache' : 'public, max-age=300';
-      res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': cache, ...HEADERS });
+      const type = TYPES[extname(file)] || 'application/octet-stream';
+      const extra = { Vary: 'Accept-Encoding' };
+      if (!type.startsWith('image/png') && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+        body = gzipSync(body);
+        extra['Content-Encoding'] = 'gzip';
+      }
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache, ...extra, ...HEADERS });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Server error');

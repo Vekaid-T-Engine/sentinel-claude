@@ -1,0 +1,165 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.16.1",
+	"@generated": "Sat, 28 Nov 2026 13:46:49",
+	"site":[ 
+		{
+			"@name": "http://127.0.0.1:4181",
+			"@host": "127.0.0.1",
+			"@port": "4181",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10055",
+					"alertRef": "10055-12",
+					"alert": "CSP: Header & Meta",
+					"name": "CSP: Header & Meta",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The message contained both CSP specified via header and via Meta tag. It was not possible to union these policies in order to perform an analysis. Therefore, they have been evaluated individually.</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "http://127.0.0.1:4181/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "1",
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://www.w3.org/TR/CSP/</p><p>https://caniuse.com/#search=content+security+policy</p><p>https://content-security-policy.com/</p><p>https://github.com/HtmlUnit/htmlunit-csp</p><p>https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_wide_variety_of_resources</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "8"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "4",
+							"uri": "http://127.0.0.1:4181/js/dom.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "User",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// SENTINEL \u2014 safe DOM builder. User data is ONLY ever inserted as text nodes / attribute values.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "6",
+							"uri": "http://127.0.0.1:4181/js/i18n.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "from",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Plural forms: \"singular|plural\" chosen from params.n (French: 0 and 1 are singular).\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "9",
+							"uri": "http://127.0.0.1:4181/js/integrity.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "from",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"//  - deleting an asset unlinks it from risks and incidents;\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "5",
+							"uri": "http://127.0.0.1:4181/js/model.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "from",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Each validator builds a NEW object from an explicit allow-list of fields (no mass assignment).\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "8",
+							"uri": "http://127.0.0.1:4181/js/sample.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "user",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// never presented as real findings. Loaded only when the user asks.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "7",
+							"uri": "http://127.0.0.1:4181/js/store.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "user",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// Remove sample records in dependency order on a working copy so cascades include user records linked to them.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "11",
+							"uri": "http://127.0.0.1:4181/js/ui/forms.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "user",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// Validate a field once the user leaves it \u2014 not while typing.\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "10",
+							"uri": "http://127.0.0.1:4181/js/ui/views.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "from",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// SENTINEL \u2014 screens. Every number shown is derived from stored records (see model.summarize).\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "8",
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// SENTINEL \u2014 safe DOM builder. User data is ONLY ever inserted as text nodes / attribute values.\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "27"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Ajax Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "2",
+							"uri": "http://127.0.0.1:4181/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<noscript><p class=\"noscript\">SENTINEL requires JavaScript. / SENTINEL n\u00E9cessite JavaScript.</p></noscript>",
+							"otherinfo": "A noScript tag has been found, which is an indication that the application works differently with JavaScript enabled compared to when it is not."
+						}
+					],
+					"count": "1",
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>A noScript tag has been found, which is an indication that the application works differently with JavaScript enabled compared to when it is not.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "8"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

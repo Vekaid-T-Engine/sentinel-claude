@@ -22,7 +22,7 @@ for (const f of ['index.html', 'manifest.webmanifest', 'sw.js', 'icons/icon-192.
 
 // 2. Manifest JSON valid
 let manifest = null;
-try { manifest = JSON.parse(read('manifest.webmanifest')); } catch (e) { /* reported below */ }
+try { manifest = JSON.parse(read('manifest.webmanifest')); } catch { /* reported below */ }
 check('manifest is valid JSON with name, start_url, display, icons', manifest && manifest.name && manifest.start_url && manifest.display && manifest.icons?.length >= 3);
 
 // 3. Secrets patterns (whole repository text files, excluding node_modules/evidence)
@@ -69,6 +69,7 @@ check('service worker precaches every shipped asset', missingInSw.length === 0, 
 check('service worker references only existing files', missingOnDisk.length === 0, missingOnDisk.join(', '));
 
 // 9. i18n keys used in code exist in both dictionaries
+// eslint-disable-next-line no-unsanitized/method -- constant module path in a dev script
 const { DICT } = await import(new URL('../js/i18n.js', import.meta.url));
 const used = new Set();
 for (const f of SHIPPED.filter((x) => x.endsWith('.js'))) {

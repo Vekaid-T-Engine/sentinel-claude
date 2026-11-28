@@ -6,6 +6,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const EVIDENCE = path.join(ROOT, 'evidence');
 
 async function startServer() {
+  // eslint-disable-next-line no-unsanitized/method -- constant path to the repo's own server module
   const { createServer } = await import(path.join(ROOT, 'scripts', 'serve.mjs'));
   const server = createServer();
   await new Promise((r) => server.listen(0, '127.0.0.1', r));

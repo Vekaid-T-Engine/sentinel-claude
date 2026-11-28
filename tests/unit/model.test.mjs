@@ -113,3 +113,19 @@ test('summary is derived from data and never fabricates progress', () => {
   assert.equal(s.assets.critical, 1);
   assert.equal(s.sampleCount, 1);
 });
+
+test('regexes flagged by eslint-plugin-security run in linear time on adversarial input', async () => {
+  const { isIsoTimestamp } = await import('../../js/model.js');
+  const long = '2026-01-01T00:00:00' + '.0'.repeat(50000) + 'x';
+  let t0 = performance.now();
+  assert.equal(isIsoTimestamp(long), false);
+  assert.ok(performance.now() - t0 < 50, 'ISO timestamp regex');
+  t0 = performance.now();
+  assert.equal(looksLikeSecret('password' + ' '.repeat(50000) + ':'), false);
+  assert.equal(looksLikeSecret('a'.repeat(100000)), false);
+  assert.ok(performance.now() - t0 < 200, 'secret patterns');
+  const safeHrefRe = /^[\w./-]+(\?[\w=&.-]*)?$/; // same pattern as js/dom.js safeHref
+  t0 = performance.now();
+  assert.equal(safeHrefRe.test('a'.repeat(50000) + '?' + '='.repeat(50000) + '<'), false);
+  assert.ok(performance.now() - t0 < 50, 'safeHref regex');
+});

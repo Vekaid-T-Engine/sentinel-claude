@@ -62,7 +62,7 @@ test('axe-core: no WCAG A/AA violations on every screen, light and dark, empty a
 });
 
 test('keyboard: skip link, focus on navigation, dialog focus trap and return', async () => {
-  const { page, close, url } = await setup();
+  const { page, close } = await setup();
   try {
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');

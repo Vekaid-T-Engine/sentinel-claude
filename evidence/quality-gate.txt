@@ -1,0 +1,32 @@
+
+> sentinel@1.0.0 gate
+> node scripts/quality-gate.mjs
+
+PASS  file present: index.html
+PASS  file present: manifest.webmanifest
+PASS  file present: sw.js
+PASS  file present: icons/icon-192.png
+PASS  file present: icons/icon-512.png
+PASS  file present: icons/icon-maskable-512.png
+PASS  file present: icons/apple-touch-icon.png
+PASS  manifest is valid JSON with name, start_url, display, icons
+PASS  no secret patterns in repository
+PASS  no eval / Function / innerHTML / document.write / string timers in shipped JS
+PASS  CSP meta present
+PASS  CSP has no unsafe-inline / unsafe-eval / wildcard  [default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none']
+PASS  CSP default-src 'none', object-src 'none', base-uri 'none'
+PASS  no inline <script> bodies, style attributes or on* handlers in HTML
+PASS  referrer policy no-referrer
+PASS  target=_blank links carry rel=noopener
+PASS  no external URLs in shipped files
+PASS  version consistent (package, index meta, asset query, sw, data.js)  [1.0.0]
+PASS  service worker precaches every shipped asset
+PASS  service worker references only existing files
+PASS  every literal i18n key used exists in FR and EN
+FAIL  size budget js total ≤ 120000 B  [120399 B]
+PASS  size budget css ≤ 40000 B  [30413 B]
+PASS  size budget index.html ≤ 16000 B  [9139 B]
+PASS  size budget icons ≤ 120000 B  [77556 B]
+PASS  no runtime dependencies (package.json "dependencies" empty)
+
+25/26 checks passed

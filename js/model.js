@@ -69,6 +69,7 @@ export function isIsoTimestamp(v) {
 export function cleanText(v, multiline = false) {
   if (v === undefined || v === null) return '';
   if (typeof v !== 'string') return null; // wrong type → caller reports error
+  // eslint-disable-next-line no-control-regex -- intentional: these characters are what we strip
   const ctrl = multiline ? /[\u0000-\u0008\u000B-\u001F\u007F]/g : /[\u0000-\u001F\u007F]/g;
   // Also strip bidirectional override/isolate controls (display spoofing, "Trojan Source").
   return v.normalize('NFC').replace(/\r\n?/g, '\n').replace(ctrl, '').replace(/[\u202A-\u202E\u2066-\u2069]/g, '').trim();
@@ -154,7 +155,7 @@ function idListField(errors, out, input, key, validIds) {
 // Each validator builds a NEW object from an explicit allow-list of fields (no mass assignment).
 // ctx: { assetIds:Set, riskIds:Set } for referential checks (optional).
 export const validators = {
-  assets(input, _ctx = {}) {
+  assets(input) {
     const errors = {};
     const out = {};
     textField(errors, out, input, 'name', { required: true, max: LIMITS.title });
