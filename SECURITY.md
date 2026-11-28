@@ -50,6 +50,10 @@ Cross-Origin-Opener-Policy: same-origin
   - `detect-unsafe-regex` ×2 and `detect-non-literal-regexp` ×1 (tests): reviewed as linear and covered by the ReDoS unit test.
 - **npm audit**: 0 vulnerabilities (dev dependencies only).
 
+## Hosting origin
+
+Published at `https://vekaid-t-engine.github.io/sentinel-claude/`. This **origin is shared** with any other GitHub Pages site of the same account (VEKAID included). Browsers isolate storage per origin, not per path, so another app on that origin could technically read SENTINEL's IndexedDB/localStorage. SENTINEL's storage names (`sentinel`, `sentinel.prefs.v1`) do not collide with other apps. For full isolation, publish from a dedicated organisation or a custom domain.
+
 ## Residual risks
 
 1. Unencrypted local data (by design, disclosed). Mitigation: user guidance, credential detection, backup reminder.

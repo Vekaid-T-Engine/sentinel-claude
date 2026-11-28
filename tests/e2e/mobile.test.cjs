@@ -50,7 +50,7 @@ for (const name of PROFILES) {
       }
       await page.goto(`${url}#/`);
       await page.waitForTimeout(4200);
-      await page.screenshot({ path: path.join(SHOTS, `${name.replace(/\s+/g, '-')}-dashboard.png`) });
+      await page.screenshot({ path: path.join(SHOTS, `${name.replace(/\s+/g, '-')}-dashboard.png`), caret: 'initial' });
       // Offline after first load (service workers are unsupported by Playwright's WebKit on Linux)
       if (ENGINE !== 'webkit') {
         await page.evaluate(() => navigator.serviceWorker.ready);

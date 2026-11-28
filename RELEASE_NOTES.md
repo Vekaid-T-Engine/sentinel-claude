@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.0.3 — 2026-11-28 (WebKit CI fixes, deployment)
+
+- First WebKit run in CI: 18/26 passed. Causes: Playwright injecting a style into the page for screenshots, which the strict CSP blocked (tests now use `caret: 'initial'`); an aborted service-worker fetch during test reloads (the service worker now registers after `load`); offline + service worker unsupported by Playwright WebKit on Linux (that test is skipped for WebKit and reported as not verified).
+- GitHub Pages deployment through Actions, gated on the gate plus the Chromium and WebKit suites.
+
 ## 1.0.2 — 2026-11-28 (deployment preparation)
 
 - Mobile validation by device emulation (iPhone SE, iPhone 13, Pixel 7, iPad Mini). It found, and this release fixes, touch targets below 44 px (language button 36 px; matrix cells 36 px wide at 320 px) and indicator labels truncated at 320 px.

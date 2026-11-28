@@ -23,7 +23,10 @@ async function setup({ lang = 'en', ack = true, viewport = { width: 390, height:
   const context = await browser.newContext({ viewport, acceptDownloads: true, ...ctxOpts });
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  // WebKit reports an aborted service-worker script fetch (test reloads during registration) as a page
+  // error; registration is retried on the next load. Only this exact engine-specific message is ignored.
+  const transient = (m) => ENGINE === 'webkit' && /sw\.js due to access control checks/.test(m);
+  page.on('pageerror', (e) => { if (!transient(e.message)) errors.push(`pageerror: ${e.message}`); });
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
   await page.goto(url);
   await page.evaluate(([l, a]) => localStorage.setItem('sentinel.prefs.v1', JSON.stringify({ lang: l, privacyAck: a, theme: 'system' })), [lang, ack]);

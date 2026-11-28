@@ -151,7 +151,9 @@ async function boot() {
   lastRoute = parseHash().path;
   render();
   document.documentElement.classList.add('ready');
-  registerServiceWorker();
+  // Non-critical: register the service worker once the page has fully loaded.
+  if (document.readyState === 'complete') registerServiceWorker();
+  else window.addEventListener('load', registerServiceWorker, { once: true });
 }
 
 boot();
