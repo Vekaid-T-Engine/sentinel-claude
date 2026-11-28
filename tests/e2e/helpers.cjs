@@ -1,0 +1,76 @@
+// Shared helpers for end-to-end tests: isolated local server on a random port + fresh browser context.
+const { chromium } = require('playwright');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..', '..');
+const EVIDENCE = path.join(ROOT, 'evidence');
+
+async function startServer() {
+  const { createServer } = await import(path.join(ROOT, 'scripts', 'serve.mjs'));
+  const server = createServer();
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const { port } = server.address();
+  return { server, url: `http://127.0.0.1:${port}/` };
+}
+
+async function setup({ lang = 'en', ack = true, viewport = { width: 390, height: 844 }, ...ctxOpts } = {}) {
+  const { server, url } = await startServer();
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport, acceptDownloads: true, ...ctxOpts });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
+  await page.goto(url);
+  await page.evaluate(([l, a]) => localStorage.setItem('sentinel.prefs.v1', JSON.stringify({ lang: l, privacyAck: a, theme: 'system' })), [lang, ack]);
+  await page.reload();
+  await page.waitForSelector('#page-title');
+  const close = async () => { await browser.close(); await new Promise((r) => server.close(r)); };
+  return { browser, context, page, url, errors, close };
+}
+
+// Read raw IndexedDB content from the page (independent of the UI).
+async function dbDump(page) {
+  return page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open('sentinel');
+    open.onsuccess = () => {
+      const db = open.result;
+      const stores = ['assets', 'risks', 'incidents', 'tasks'];
+      const tx = db.transaction(stores);
+      const out = {};
+      let n = 0;
+      for (const s of stores) {
+        const r = tx.objectStore(s).getAll();
+        r.onsuccess = () => { out[s] = r.result; n += 1; if (n === stores.length) { db.close(); resolve(out); } };
+      }
+    };
+    open.onerror = () => reject(open.error);
+  }));
+}
+
+async function fillAsset(page, { name, criticality = 'high', notes = '' }) {
+  await page.getByRole('button', { name: /Add (a first )?asset/ }).first().click();
+  const dlg = page.locator('#form-dialog');
+  await dlg.getByLabel(/^Name/).fill(name);
+  await dlg.getByLabel(/^Criticality/).selectOption(criticality);
+  if (notes) await dlg.getByLabel(/^Notes/).fill(notes);
+  await dlg.getByRole('button', { name: 'Save' }).click();
+}
+
+async function pickScale(dlg, legend, n) {
+  await dlg.getByRole('group', { name: new RegExp(`^${legend}`) }).locator(`input[value="${n}"]`).check({ force: true });
+}
+
+async function fillRisk(page, { title, l, i, assets = [] }) {
+  await page.goto(`${page.url().split('#')[0]}#/risks`);
+  await page.getByRole('button', { name: 'Add risk' }).first().click();
+  const dlg = page.locator('#form-dialog');
+  await dlg.getByLabel(/^Title/).fill(title);
+  await pickScale(dlg, 'Likelihood', l);
+  await pickScale(dlg, 'Impact', i);
+  for (const a of assets) await dlg.getByLabel(a, { exact: true }).check();
+  await dlg.getByRole('button', { name: 'Save' }).click();
+  await page.locator('#form-dialog').waitFor({ state: 'hidden' });
+}
+
+module.exports = { setup, dbDump, fillAsset, fillRisk, pickScale, EVIDENCE, ROOT };

@@ -8,6 +8,9 @@ import { pageHeader, button, toast, confirmDialog, download } from './components
 
 export const VERSION = '1.0.0';
 
+// Restore outcome survives the re-render triggered by the store update (shown once).
+let flash = null;
+
 export function dataView(root, { onLang, onTheme }) {
   const s = store.getState();
   const total = s.assets.length + s.risks.length + s.incidents.length + s.tasks.length;
@@ -16,7 +19,8 @@ export function dataView(root, { onLang, onTheme }) {
   root.append(pageHeader(t('data.title')));
 
   // Backup / restore
-  const restoreStatus = h('p', { class: 'restore-status', role: 'alert' });
+  const restoreStatus = h('p', { class: `restore-status${flash ? ` ${flash.cls}` : ''}`, role: 'alert', text: flash ? flash.text : '' });
+  flash = null;
   const fileId = nextId('file');
   const file = h('input', { type: 'file', id: fileId, accept: 'application/json,.json', class: 'file-input' });
   file.addEventListener('change', async () => {
@@ -40,12 +44,12 @@ export function dataView(root, { onLang, onTheme }) {
     });
     if (!ok) return;
     try {
+      flash = { cls: 'is-ok', text: t('data.restored') };
       await store.restore(res.data);
-      restoreStatus.className = 'restore-status is-ok';
-      restoreStatus.textContent = t('data.restored');
       toast(t('data.restored'));
     } catch (e) {
       console.error(e);
+      flash = null;
       restoreStatus.className = 'restore-status is-error';
       restoreStatus.textContent = t('err.storage');
     }
