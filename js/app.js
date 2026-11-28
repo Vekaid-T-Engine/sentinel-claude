@@ -126,6 +126,12 @@ async function boot() {
   setLang(detectLang(prefs.lang, navigator.languages || [navigator.language]));
   applyTheme(prefs.theme);
   applyStaticI18n();
+  // Anti-clickjacking for hosts that cannot send frame-ancestors / X-Frame-Options (GitHub Pages):
+  // never render the app inside a frame.
+  if (window.top !== window.self) {
+    clear(document.body).append(h('p', { class: 'noscript', text: t('err.framed') }));
+    return;
+  }
   document.getElementById('lang-toggle').addEventListener('click', () => changeLang(getLang() === 'fr' ? 'en' : 'fr'));
 
   try {

@@ -1,13 +1,13 @@
 // SENTINEL service worker — versioned app-shell cache, offline-first, same-origin GET only.
 // Bump VERSION on every release: old caches are deleted on activation.
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const CACHE = `sentinel-shell-${VERSION}`;
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/app.css?v=1.0.3',
-  './js/app.js?v=1.0.3',
+  './css/app.css?v=1.0.4',
+  './js/app.js?v=1.0.4',
   './js/dom.js',
   './js/i18n.js',
   './js/model.js',

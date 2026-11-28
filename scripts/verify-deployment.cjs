@@ -26,14 +26,25 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
     headers[f || '/'] = Object.fromEntries(res.headers);
     check(`200 ${f || '/'}`, res.status === 200, `${res.status} ${res.headers.get('content-type')}`);
   }
-  const httpRes = local ? null : await fetch(base.replace('https://', 'http://'), { redirect: 'manual' });
-  if (!local) check('HTTP redirects to HTTPS', [301, 308].includes(httpRes.status) && (httpRes.headers.get('location') || '').startsWith('https://'), `${httpRes.status} → ${httpRes.headers.get('location')}`);
+  let httpRes = null;
+  if (!local) {
+    try {
+      httpRes = await fetch(base.replace('https://', 'http://'), { redirect: 'manual' });
+    } catch (e) {
+      // Some networks (e.g. HTTPS-only egress proxies) cannot issue plain-HTTP requests: report, don't guess.
+      results.push({ name: 'HTTP redirects to HTTPS', ok: null, detail: `not verifiable from this network: ${e.cause?.code || e.message}` });
+      console.log(`SKIP  HTTP redirects to HTTPS  [not verifiable from this network]`);
+    }
+  }
+  if (httpRes) check('HTTP redirects to HTTPS', [301, 308].includes(httpRes.status) && (httpRes.headers.get('location') || '').startsWith('https://'), `${httpRes.status} → ${httpRes.headers.get('location')}`);
   check('robots noindex meta present (private tool)', /<meta name="robots" content="noindex">/.test(await (await fetch(base)).text()));
   check('no repository internals published', (await fetch(`${base}package.json`)).status === 404 && (await fetch(`${base}tests/unit/model.test.mjs`)).status === 404);
   const manifest = await (await fetch(`${base}manifest.webmanifest`)).json();
   check('manifest start_url/scope relative', manifest.start_url === './' && manifest.scope === './');
 
-  const browser = await chromium.launch();
+  // Use the environment's HTTPS proxy when one is configured (TLS verification stays on).
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+  const browser = await chromium.launch(proxy && !local ? { proxy: { server: proxy } } : {});
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   const errors = [];
@@ -66,6 +77,14 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
   await page.getByRole('heading', { name: 'Deployment check asset' }).waitFor();
   check('offline reload works with data intact', true);
   await context.setOffline(false);
+  // Anti-clickjacking: a third-party page framing the app must get a refusal, not the UI.
+  const attacker = await context.newPage();
+  await attacker.goto('about:blank');
+  await attacker.setContent(`<iframe id="f" src="${base}" width="390" height="600"></iframe>`);
+  const framed = attacker.frameLocator('#f');
+  await framed.locator('p.noscript').waitFor({ timeout: 15000 }).catch(() => {});
+  check('refuses to render inside a third-party frame', (await framed.locator('p.noscript').count()) === 1 && (await framed.locator('#view').count()) === 0);
+  await attacker.close();
   await page.goto(`${base}#/`);
   await page.waitForTimeout(4000);
   await page.screenshot({ path: path.join(OUT, 'public-url-390.png') });
@@ -75,7 +94,8 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
 
   const report = { base, version, checkedAt: new Date().toISOString(), results, headers };
   fs.writeFileSync(path.join(OUT, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
-  const failed = results.filter((r) => !r.ok).length;
-  console.log(`\n${results.length - failed}/${results.length} deployment checks passed`);
+  const failed = results.filter((r) => r.ok === false).length;
+  const skipped = results.filter((r) => r.ok === null).length;
+  console.log(`\n${results.length - failed - skipped}/${results.length} deployment checks passed, ${failed} failed, ${skipped} not verifiable here`);
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

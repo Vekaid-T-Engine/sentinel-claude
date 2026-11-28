@@ -145,3 +145,23 @@ test('[R8] a save in another tab never wipes text being typed; it is applied on 
     await a.getByRole('heading', { name: 'Remote asset' }).waitFor();
   } finally { await close(); }
 });
+
+test('[R9] refuses to render inside a frame even when the host sends no anti-framing headers (GitHub Pages)', async () => {
+  const { page, close, url } = await setup();
+  try {
+    // Reproduce GitHub Pages: strip CSP/X-Frame-Options headers from responses.
+    await page.route('**/*', async (route) => {
+      const res = await route.fetch();
+      const headers = { ...res.headers() };
+      delete headers['content-security-policy'];
+      delete headers['x-frame-options'];
+      await route.fulfill({ response: res, headers });
+    });
+    await page.goto('about:blank'); // attacker page with no CSP of its own
+    await page.setContent(`<iframe id="f" src="${url}" width="400" height="600"></iframe>`);
+    const frame = page.frameLocator('#f');
+    await frame.getByText('SENTINEL cannot be displayed inside another site', { exact: false }).waitFor();
+    assert.equal(await frame.locator('#view').count(), 0, 'app UI not rendered in a frame');
+    assert.equal(await frame.locator('button').count(), 0, 'no clickable control in a frame');
+  } finally { await close(); }
+});

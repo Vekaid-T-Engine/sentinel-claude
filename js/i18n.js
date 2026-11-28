@@ -156,6 +156,7 @@ export const DICT = {
     'err.secret': 'This looks like a password or key. SENTINEL does not encrypt data: remove it.',
     'err.notFound': 'This record no longer exists.',
     'err.storage': 'Could not save on this device. Nothing was changed.',
+    'err.framed': 'For your security, SENTINEL cannot be displayed inside another site. Open it directly in your browser.',
     'err.startup': 'Local storage is unavailable in this browser (private mode or blocked). SENTINEL cannot keep your data.',
 
     'del.title': 'Delete this record?',
@@ -431,6 +432,7 @@ export const DICT = {
     'err.secret': 'Ceci ressemble à un mot de passe ou une clé. SENTINEL ne chiffre pas les données : retirez-le.',
     'err.notFound': 'Cet élément n’existe plus.',
     'err.storage': 'Enregistrement impossible sur cet appareil. Rien n’a été modifié.',
+    'err.framed': 'Pour votre sécurité, SENTINEL ne peut pas s’afficher dans un autre site. Ouvrez-le directement dans votre navigateur.',
     'err.startup': 'Le stockage local est indisponible dans ce navigateur (navigation privée ou blocage). SENTINEL ne peut pas conserver vos données.',
 
     'del.title': 'Supprimer cet élément ?',
