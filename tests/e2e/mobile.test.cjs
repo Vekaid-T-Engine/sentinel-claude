@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { devices } = require('playwright');
-const { setup, dbDump, EVIDENCE, ENGINE } = require('./helpers.cjs');
+const { setup, dbDump, EVIDENCE, ENGINE, snap } = require('./helpers.cjs');
 
 const PROFILES = ['iPhone SE', 'iPhone 13', 'Pixel 7', 'iPad Mini'];
 const SHOTS = path.join(EVIDENCE, `screenshots-mobile-${ENGINE}`);
@@ -50,7 +50,7 @@ for (const name of PROFILES) {
       }
       await page.goto(`${url}#/`);
       await page.waitForTimeout(4200);
-      await page.screenshot({ path: path.join(SHOTS, `${name.replace(/\s+/g, '-')}-dashboard.png`), caret: 'initial' });
+      await snap(page, { path: path.join(SHOTS, `${name.replace(/\s+/g, '-')}-dashboard.png`) });
       // Offline after first load (service workers are unsupported by Playwright's WebKit on Linux)
       if (ENGINE !== 'webkit') {
         await page.evaluate(() => navigator.serviceWorker.ready);

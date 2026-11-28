@@ -27,7 +27,13 @@ async function setup({ lang = 'en', ack = true, viewport = { width: 390, height:
   // error; registration is retried on the next load. Only this exact engine-specific message is ignored.
   const transient = (m) => ENGINE === 'webkit' && /sw\.js due to access control checks/.test(m);
   page.on('pageerror', (e) => { if (!transient(e.message)) errors.push(`pageerror: ${e.message}`); });
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
+  // WebKit: page.screenshot() injects a <style> that our strict CSP blocks (a test-tool artefact).
+  // Ignored only while a screenshot taken through snap() is in progress.
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (ENGINE === 'webkit' && page.__capturing && /Refused to apply a stylesheet/.test(m.text())) return;
+    errors.push(`console: ${m.text()}`);
+  });
   await page.goto(url);
   await page.evaluate(([l, a]) => localStorage.setItem('sentinel.prefs.v1', JSON.stringify({ lang: l, privacyAck: a, theme: 'system' })), [lang, ack]);
   await page.reload();
@@ -80,4 +86,14 @@ async function fillRisk(page, { title, l, i, assets = [] }) {
   await page.locator('#form-dialog').waitFor({ state: 'hidden' });
 }
 
-module.exports = { ENGINE, setup, dbDump, fillAsset, fillRisk, pickScale, EVIDENCE, ROOT };
+async function snap(page, opts) {
+  page.__capturing = true;
+  try {
+    await page.screenshot({ caret: 'initial', ...opts });
+    await page.waitForTimeout(50); // let console events of the capture arrive
+  } finally {
+    page.__capturing = false;
+  }
+}
+
+module.exports = { ENGINE, snap, setup, dbDump, fillAsset, fillRisk, pickScale, EVIDENCE, ROOT };

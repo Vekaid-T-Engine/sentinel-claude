@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { setup, dbDump, EVIDENCE, ENGINE } = require('./helpers.cjs');
+const { setup, dbDump, EVIDENCE, ENGINE, snap } = require('./helpers.cjs');
 
 const WIDTHS = [320, 390, 430, 768, 1440];
 const ROUTES = ['', 'assets', 'risks', 'incidents', 'tasks', 'report', 'data'];
@@ -43,14 +43,14 @@ test('no horizontal overflow at 320/390/430/768/1440 px on every screen and in d
         await page.waitForTimeout(250);
         const o = await overflow(page);
         assert.deepEqual(o, { over: 0, culprits: [] }, `${width}px sample /${r}`);
-        await page.screenshot({ path: path.join(SHOTS, `${width}-${r || 'dashboard'}.png`), fullPage: true, caret: 'initial' });
+        await snap(page, { path: path.join(SHOTS, `${width}-${r || 'dashboard'}.png`), fullPage: true });
       }
       await page.goto(`${url}#/risks`);
       await page.getByRole('button', { name: 'Add risk' }).click();
       await page.locator('#form-dialog').getByRole('button', { name: 'Save' }).click();
       await page.waitForTimeout(300);
       assert.deepEqual(await overflow(page), { over: 0, culprits: [] }, `${width}px risk dialog`);
-      await page.screenshot({ path: path.join(SHOTS, `${width}-risk-form-errors.png`), caret: 'initial' });
+      await snap(page, { path: path.join(SHOTS, `${width}-risk-form-errors.png`) });
       assert.deepEqual(errors, []);
     } finally { await close(); }
   }
@@ -64,17 +64,17 @@ test('dark theme and French screenshots (evidence)', async () => {
     for (const r of ['', 'risks', 'report']) {
       await page.goto(`${url}#/${r}`);
       await page.waitForTimeout(250);
-      await page.screenshot({ path: path.join(SHOTS, `390-dark-fr-${r || 'dashboard'}.png`), fullPage: true, caret: 'initial' });
+      await snap(page, { path: path.join(SHOTS, `390-dark-fr-${r || 'dashboard'}.png`), fullPage: true });
     }
     await page.evaluate(() => localStorage.setItem('sentinel.prefs.v1', JSON.stringify({ lang: 'fr', privacyAck: false })));
     await page.goto(`${url}#/`);
     await page.reload();
     await page.waitForSelector('#page-title');
-    await page.screenshot({ path: path.join(SHOTS, '390-dark-fr-first-run.png'), caret: 'initial' });
+    await snap(page, { path: path.join(SHOTS, '390-dark-fr-first-run.png') });
   } finally { await close(); }
   const empty = await setup({ viewport: { width: 390, height: 844 }, ack: false });
   try {
-    await empty.page.screenshot({ path: path.join(SHOTS, '390-first-run-empty.png'), fullPage: true, caret: 'initial' });
+    await snap(empty.page, { path: path.join(SHOTS, '390-first-run-empty.png'), fullPage: true });
   } finally { await empty.close(); }
 });
 

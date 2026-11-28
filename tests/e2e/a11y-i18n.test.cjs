@@ -10,6 +10,8 @@ const ROUTES = ['', 'assets', 'risks', 'incidents', 'tasks', 'report', 'data'];
 async function axe(page) {
   if (!(await page.evaluate(() => Boolean(window.axe)))) await page.addScriptTag({ content: AXE });
   return page.evaluate(async () => {
+    // Measure the final state: wait for entrance animations (opacity < 1 would skew contrast).
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
     const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } });
     return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, target: v.nodes[0].target.join(' ') }));
   });
