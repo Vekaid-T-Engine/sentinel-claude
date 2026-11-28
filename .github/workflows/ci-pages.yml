@@ -53,27 +53,25 @@ jobs:
           retention-days: 30
   deploy:
     # Publication only from main and only when the gate and both browser suites are green (workflow ch. 66).
+    # Publishes the public files to the gh-pages branch (GitHub Pages "deploy from branch").
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [gate, e2e]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble public files only
+      - name: Publish public files to gh-pages
         run: |
+          set -euo pipefail
           mkdir -p _site
           cp -r index.html manifest.webmanifest sw.js css js icons _site/
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          touch _site/.nojekyll
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "sentinel-ci"
+          git config user.email "sentinel-ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA} (gate + chromium + webkit green)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
