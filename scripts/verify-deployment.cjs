@@ -78,8 +78,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
   check('offline reload works with data intact', true);
   await context.setOffline(false);
   // Anti-clickjacking: a third-party page framing the app must get a refusal, not the UI.
-  const attacker = await context.newPage();
-  await attacker.goto('about:blank');
+  const attacker = await (await browser.newContext()).newPage(); // separate context = third-party site
   await attacker.setContent(`<iframe id="f" src="${base}" width="390" height="600"></iframe>`);
   const framed = attacker.frameLocator('#f');
   await framed.locator('p.noscript').waitFor({ timeout: 15000 }).catch(() => {});

@@ -147,11 +147,12 @@ test('[R8] a save in another tab never wipes text being typed; it is applied on 
 });
 
 test('[R9] refuses to render inside a frame even when the host sends no anti-framing headers (GitHub Pages)', async () => {
-  const { page, close, url } = await setup({ serverOptions: { githubPagesLike: true } });
+  const { browser, page: victim, close, url } = await setup({ serverOptions: { githubPagesLike: true } });
   try {
-    const res = await page.request.get(url);
+    const res = await victim.request.get(url);
     assert.equal(res.headers()['x-frame-options'], undefined, 'server mimics GitHub Pages');
-    await page.goto('about:blank'); // attacker page with no CSP of its own
+    // Attacker site: separate browsing context, blank page with no CSP of its own.
+    const page = await (await browser.newContext()).newPage();
     await page.setContent(`<iframe id="f" src="${url}" width="400" height="600"></iframe>`);
     const frame = page.frameLocator('#f');
     await frame.getByText('SENTINEL cannot be displayed inside another site', { exact: false }).waitFor();
