@@ -25,7 +25,7 @@ export async function init() {
   emit();
 }
 
-function ctx(data = state) {
+export function linkContext(data = state) {
   return { assetIds: new Set(data.assets.map((a) => a.id)), riskIds: new Set(data.risks.map((r) => r.id)) };
 }
 
@@ -39,7 +39,7 @@ function newId() {
 
 // Returns { ok:true, record } or { ok:false, errors }. Nothing is written when validation fails.
 export async function save(collection, input, id = null) {
-  const res = validators[collection](input, ctx());
+  const res = validators[collection](input, linkContext());
   if (!res.ok) return { ok: false, errors: res.errors };
   const now = new Date().toISOString();
   const existing = id ? find(collection, id) : null;

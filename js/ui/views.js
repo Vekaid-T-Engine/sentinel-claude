@@ -4,7 +4,7 @@ import { t, formatDate, getLang } from '../i18n.js';
 import { ENUMS, summarize, riskScore, riskLevel, isTaskOverdue, todayIso } from '../model.js';
 import * as store from '../store.js';
 import {
-  pageHeader, emptyState, button, linkButton, levelBadge, scoreChip, tag, sampleTag, toast, confirmDialog, download,
+  pageHeader, emptyState, button, linkButton, levelBadge, scoreChip, tag, sampleTag, toast, confirmDialog, download, nameOf,
 } from './components.js';
 import { openForm } from './forms.js';
 
@@ -15,8 +15,8 @@ const filters = {
   tasks: { q: '', status: '' },
 };
 
+const opts = (e, prefix) => ENUMS[e].map((v) => [v, t(`${prefix}.${v}`)]);
 const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const nameOf = (rec) => (rec ? rec.name || rec.title : '');
 const CRIT_ORDER = { critical: 0, high: 1, medium: 2, low: 3 };
 
 function matches(rec, q, fields) {
@@ -154,15 +154,15 @@ function listScreen(root, cfg, params) {
   const f = filters[cfg.collection];
   if (params.get('status') !== null) f.status = params.get('status');
   const addBtn = cfg.canAdd()
-    ? button(t(cfg.addKey), { iconName: 'plus', cls: 'btn btn-primary', onClick: () => openForm(cfg.collection) })
+    ? button(t(`${cfg.collection}.add`), { iconName: 'plus', cls: 'btn btn-primary', onClick: () => openForm(cfg.collection) })
     : null;
-  root.append(pageHeader(t(cfg.titleKey), { actions: addBtn ? [addBtn] : [] }));
+  root.append(pageHeader(t(`${cfg.collection}.title`), { actions: addBtn ? [addBtn] : [] }));
 
   if (!all.length) {
     const actions = [];
-    if (cfg.canAdd()) actions.push(button(t(cfg.addKey), { iconName: 'plus', cls: 'btn btn-primary', onClick: () => openForm(cfg.collection) }));
+    if (cfg.canAdd()) actions.push(button(t(`${cfg.collection}.add`), { iconName: 'plus', cls: 'btn btn-primary', onClick: () => openForm(cfg.collection) }));
     else actions.push(linkButton(t('tasks.needRisk'), '#/risks', { iconName: 'arrow', cls: 'btn btn-primary' }));
-    root.append(emptyState({ iconName: cfg.icon, title: t(cfg.emptyTitle), body: t(cfg.emptyBody), actions }));
+    root.append(emptyState({ iconName: cfg.icon, title: t(`${cfg.collection}.emptyTitle`), body: t(`${cfg.collection}.emptyBody`), actions }));
     return;
   }
 
@@ -227,9 +227,9 @@ function cardActions(collection, rec, extra = []) {
   return h('div', { class: 'card-actions' },
     extra,
     h('button', { type: 'button', class: 'btn btn-small btn-ghost', 'aria-label': t('list.editNamed', { name }), 'data-key': `edit-${rec.id}`, on: { click: () => openForm(collection, { record: rec }) } },
-      icon('edit'), h('span', { text: t('list.edit'), 'aria-hidden': 'true' })),
+      icon('edit'), h('span', { text: t('list.edit') })),
     h('button', { type: 'button', class: 'btn btn-small btn-ghost btn-danger-text', 'aria-label': t('list.deleteNamed', { name }), 'data-key': `del-${rec.id}`, on: { click: () => askDelete(collection, rec) } },
-      icon('trash'), h('span', { text: t('list.delete'), 'aria-hidden': 'true' })));
+      icon('trash'), h('span', { text: t('list.delete') })));
 }
 
 async function askDelete(collection, rec) {
@@ -258,7 +258,7 @@ function card(rec, { title, meta = [], text, side, actions, cls = '' }) {
   const id = `card-${rec.id}`;
   return h('article', { class: `card ${cls}`.trim(), 'aria-labelledby': id },
     h('div', { class: 'card-main' },
-      h('h3', { id, class: 'card-title', text: title }),
+      h('h2', { id, class: 'card-title', text: title }),
       h('div', { class: 'meta' }, sampleTag(rec), meta),
       text ? h('p', { class: 'card-text', text }) : null),
     side ? h('div', { class: 'card-side' }, side) : null,
@@ -274,11 +274,11 @@ function linkedNames(ids, collection) {
 export function assets(root, params) {
   const s = store.getState();
   listScreen(root, {
-    collection: 'assets', titleKey: 'assets.title', addKey: 'assets.add', icon: 'assets',
-    emptyTitle: 'assets.emptyTitle', emptyBody: 'assets.emptyBody', canAdd: () => true,
+    collection: 'assets', icon: 'assets',
+    canAdd: () => true,
     searchFields: ['name', 'owner', 'notes'],
     statusLabel: t('f.criticality'),
-    statusOptions: ENUMS.criticality.map((v) => [v, t(`level.${v}`)]),
+    statusOptions: opts('criticality', 'level'),
     statusMatch: (r, v) => r.criticality === v,
     sort: (a, b) => CRIT_ORDER[a.criticality] - CRIT_ORDER[b.criticality] || a.name.localeCompare(b.name),
     card: (a) => {
@@ -300,10 +300,10 @@ export function risks(root, params) {
   const i = Number(params.get('i'));
   const heatFilter = l >= 1 && l <= 5 && i >= 1 && i <= 5 && Number.isInteger(l) && Number.isInteger(i);
   listScreen(root, {
-    collection: 'risks', titleKey: 'risks.title', addKey: 'risks.add', icon: 'risks',
-    emptyTitle: 'risks.emptyTitle', emptyBody: 'risks.emptyBody', canAdd: () => true,
+    collection: 'risks', icon: 'risks',
+    canAdd: () => true,
     searchFields: ['title', 'description', 'owner'],
-    statusOptions: ENUMS.riskStatus.map((v) => [v, t(`riskStatus.${v}`)]),
+    statusOptions: opts('riskStatus', 'riskStatus'),
     statusMatch: (r, v) => r.status === v,
     extraFilter: () => (heatFilter ? {
       test: (r) => r.likelihood === l && r.impact === i && r.status !== 'closed',
@@ -339,10 +339,10 @@ export function risks(root, params) {
 // ---------------------------------------------------------------- Incidents
 export function incidents(root, params) {
   listScreen(root, {
-    collection: 'incidents', titleKey: 'incidents.title', addKey: 'incidents.add', icon: 'incidents',
-    emptyTitle: 'incidents.emptyTitle', emptyBody: 'incidents.emptyBody', canAdd: () => true,
+    collection: 'incidents', icon: 'incidents',
+    canAdd: () => true,
     searchFields: ['title', 'description', 'actions'],
-    statusOptions: ENUMS.incidentStatus.map((v) => [v, t(`incidentStatus.${v}`)]),
+    statusOptions: opts('incidentStatus', 'incidentStatus'),
     statusMatch: (r, v) => r.status === v,
     sort: (a, b) => b.occurredOn.localeCompare(a.occurredOn) || b.updatedAt.localeCompare(a.updatedAt),
     card: (x) => card(x, {
@@ -366,10 +366,10 @@ export function tasks(root, params) {
   const today = todayIso();
   const order = (x) => (x.status === 'done' ? 2 : isTaskOverdue(x, today) ? 0 : 1);
   listScreen(root, {
-    collection: 'tasks', titleKey: 'tasks.title', addKey: 'tasks.add', icon: 'tasks',
-    emptyTitle: 'tasks.emptyTitle', emptyBody: 'tasks.emptyBody', canAdd: () => s.risks.length > 0,
+    collection: 'tasks', icon: 'tasks',
+    canAdd: () => s.risks.length > 0,
     searchFields: ['title', 'owner', 'notes'],
-    statusOptions: [...ENUMS.taskStatus.map((v) => [v, t(`taskStatus.${v}`)]), ['overdue', t('tasks.overdue')]],
+    statusOptions: [...opts('taskStatus', 'taskStatus'), ['overdue', t('tasks.overdue')]],
     statusMatch: (r, v) => (v === 'overdue' ? isTaskOverdue(r, today) : r.status === v),
     sort: (a, b) => order(a) - order(b) || (a.dueDate || '9999').localeCompare(b.dueDate || '9999') || a.title.localeCompare(b.title),
     card: (x) => {
@@ -377,7 +377,7 @@ export function tasks(root, params) {
       const overdue = isTaskOverdue(x, today);
       const doneBtn = x.status !== 'done'
         ? h('button', { type: 'button', class: 'btn btn-small btn-ghost', 'aria-label': t('tasks.markDoneNamed', { name: x.title }), 'data-key': `done-${x.id}`, on: { click: () => markDone(x) } },
-          icon('check'), h('span', { text: t('tasks.markDone'), 'aria-hidden': 'true' }))
+          icon('check'), h('span', { text: t('tasks.markDone') }))
         : null;
       return card(x, {
         title: x.title,
@@ -403,39 +403,52 @@ async function markDone(task) {
 }
 
 // ---------------------------------------------------------------- Report
-export function reportModel() {
+// One report model feeds both the screen/print view and the Markdown export.
+// Cells are { text } or { level } (level rendered as a badge on screen, as a word in Markdown).
+export function reportModel(now = new Date()) {
   const s = store.getState();
-  const today = todayIso();
-  const sum = summarize(s, today);
-  const risksSorted = [...s.risks].filter((r) => r.status !== 'closed')
-    .sort((a, b) => riskScore(b.likelihood, b.impact) - riskScore(a.likelihood, a.impact));
+  const sum = summarize(s, todayIso(now));
+  const riskName = (id) => nameOf(s.risks.find((r) => r.id === id));
+  const lvl = (level) => ({ level });
+  const tx = (v) => ({ text: v === undefined || v === null || v === '' ? '—' : String(v) });
+  const levels = ['critical', 'high', 'medium', 'low'].map((l) => `${t(`level.${l}`)} ${sum.risks.byLevel[l]}`).join(' · ');
   return {
     sum,
-    risks: risksSorted,
-    incidents: s.incidents.filter((i) => i.status !== 'resolved').sort((a, b) => b.occurredOn.localeCompare(a.occurredOn)),
-    tasks: s.tasks.filter((x) => x.status !== 'done').sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999')),
-    assets: [...s.assets].sort((a, b) => CRIT_ORDER[a.criticality] - CRIT_ORDER[b.criticality] || a.name.localeCompare(b.name)),
-    riskName: (id) => nameOf(s.risks.find((r) => r.id === id)),
     total: s.assets.length + s.risks.length + s.incidents.length + s.tasks.length,
+    summary: [
+      [t('dash.assets'), sum.assets.total, t('dash.assetsCritical', { n: sum.assets.critical })],
+      [t('dash.risks'), sum.risks.active, levels],
+      [t('dash.incidents'), sum.incidents.open, t('dash.incidentsSevere', { n: sum.incidents.openHighOrCritical })],
+      [t('dash.tasks'), sum.tasks.open, t('dash.tasksOverdue', { n: sum.tasks.overdue })],
+      [t('dash.completion'), sum.tasks.completion === null ? '—' : `${sum.tasks.completion} %`,
+        sum.tasks.completion === null ? t('dash.completionNone') : t('dash.completionValue', { done: sum.tasks.done, total: sum.tasks.total, pct: sum.tasks.completion })],
+    ],
+    sections: [
+      [t('report.topRisks'), [t('report.colScore'), t('report.colLevel'), t('report.colItem'), t('report.colStatus'), t('report.colOwner')],
+        s.risks.filter((r) => r.status !== 'closed')
+          .sort((a, b) => riskScore(b.likelihood, b.impact) - riskScore(a.likelihood, a.impact))
+          .map((r) => { const sc = riskScore(r.likelihood, r.impact); return [tx(sc), lvl(riskLevel(sc)), tx(r.title), tx(t(`riskStatus.${r.status}`)), tx(r.owner)]; })],
+      [t('report.openIncidents'), [t('report.colDate'), t('f.severity'), t('report.colItem'), t('report.colStatus')],
+        s.incidents.filter((i) => i.status !== 'resolved').sort((a, b) => b.occurredOn.localeCompare(a.occurredOn))
+          .map((x) => [tx(formatDate(x.occurredOn)), lvl(x.severity), tx(x.title), tx(t(`incidentStatus.${x.status}`))])],
+      [t('report.openTasks'), [t('f.dueDate'), t('report.colItem'), t('report.colRisk'), t('report.colStatus'), t('report.colOwner')],
+        s.tasks.filter((x) => x.status !== 'done').sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'))
+          .map((x) => [tx(x.dueDate && formatDate(x.dueDate)), tx(x.title), tx(riskName(x.riskId)), tx(t(`taskStatus.${x.status}`)), tx(x.owner)])],
+      [t('report.assetsList'), [t('f.criticality'), t('report.colItem'), t('f.type'), t('report.colOwner')],
+        [...s.assets].sort((a, b) => CRIT_ORDER[a.criticality] - CRIT_ORDER[b.criticality] || a.name.localeCompare(b.name))
+          .map((a) => [lvl(a.criticality), tx(a.name), tx(t(`assetType.${a.type}`)), tx(a.owner)])],
+    ],
   };
 }
 
-function table(caption, cols, rows) {
-  if (!rows.length) return h('p', { class: 'muted', text: t('report.none') });
-  return h('div', { class: 'table-wrap' }, h('table', { class: 'data-table' },
-    h('caption', { class: 'sr-only', text: caption }),
-    h('thead', {}, h('tr', {}, cols.map((c) => h('th', { scope: 'col', text: c })))),
-    h('tbody', {}, rows.map((cells) => h('tr', {}, cells.map((c, i) => h('td', { 'data-label': cols[i] }, c)))))));
-}
-
 export function report(root) {
-  const m = reportModel();
   const now = new Date();
+  const m = reportModel(now);
   root.append(pageHeader(t('report.title'), {
     intro: t('report.generated', { date: formatDate(now.toISOString()) }),
     actions: m.total ? [
       button(t('report.print'), { iconName: 'print', cls: 'btn btn-primary', onClick: () => window.print() }),
-      button(t('report.download'), { iconName: 'download', cls: 'btn btn-ghost', onClick: () => downloadMarkdown(m, now) }),
+      button(t('report.download'), { iconName: 'download', cls: 'btn btn-ghost', onClick: () => download(`sentinel-report-${now.toISOString().slice(0, 10)}.md`, reportMarkdown(m, now), 'text/markdown;charset=utf-8') }),
     ] : [],
   }));
   if (!m.total) {
@@ -443,68 +456,36 @@ export function report(root) {
     return;
   }
   if (m.sum.sampleCount) root.append(h('p', { class: 'banner banner-sample', text: t('report.sampleWarning') }));
-  const sm = m.sum;
-  root.append(
-    h('section', { class: 'report-section' }, h('h2', { text: t('report.summary') }),
-      h('dl', { class: 'summary-list' },
-        sumItem(t('dash.assets'), sm.assets.total, t('dash.assetsCritical', { n: sm.assets.critical })),
-        sumItem(t('dash.risks'), sm.risks.active, ['critical', 'high', 'medium', 'low'].map((l) => `${t(`level.${l}`)} ${sm.risks.byLevel[l]}`).join(' · ')),
-        sumItem(t('dash.incidents'), sm.incidents.open, t('dash.incidentsSevere', { n: sm.incidents.openHighOrCritical })),
-        sumItem(t('dash.tasks'), sm.tasks.open, t('dash.tasksOverdue', { n: sm.tasks.overdue })),
-        sumItem(t('dash.completion'), sm.tasks.completion === null ? '—' : `${sm.tasks.completion} %`, sm.tasks.completion === null ? t('dash.completionNone') : t('dash.completionValue', { done: sm.tasks.done, total: sm.tasks.total, pct: sm.tasks.completion })))),
-    h('section', { class: 'report-section' }, h('h2', { text: t('report.topRisks') }),
-      table(t('report.topRisks'), [t('report.colScore'), t('report.colLevel'), t('report.colItem'), t('report.colStatus'), t('report.colOwner')],
-        m.risks.map((r) => {
-          const sc = riskScore(r.likelihood, r.impact);
-          return [h('span', { class: 'num', text: String(sc) }), levelBadge(riskLevel(sc)), r.title, t(`riskStatus.${r.status}`), r.owner || '—'];
-        }))),
-    h('section', { class: 'report-section' }, h('h2', { text: t('report.openIncidents') }),
-      table(t('report.openIncidents'), [t('report.colDate'), t('f.severity'), t('report.colItem'), t('report.colStatus')],
-        m.incidents.map((x) => [formatDate(x.occurredOn), levelBadge(x.severity), x.title, t(`incidentStatus.${x.status}`)]))),
-    h('section', { class: 'report-section' }, h('h2', { text: t('report.openTasks') }),
-      table(t('report.openTasks'), [t('f.dueDate'), t('report.colItem'), t('report.colRisk'), t('report.colStatus'), t('report.colOwner')],
-        m.tasks.map((x) => [x.dueDate ? formatDate(x.dueDate) : '—', x.title, m.riskName(x.riskId), t(`taskStatus.${x.status}`), x.owner || '—']))),
-    h('section', { class: 'report-section' }, h('h2', { text: t('report.assetsList') }),
-      table(t('report.assetsList'), [t('f.criticality'), t('report.colItem'), t('f.type'), t('report.colOwner')],
-        m.assets.map((a) => [levelBadge(a.criticality), a.name, t(`assetType.${a.type}`), a.owner || '—']))),
-  );
+  root.append(h('section', { class: 'report-section' }, h('h2', { text: t('report.summary') }),
+    h('dl', { class: 'summary-list' }, m.summary.map(([label, value, sub]) => h('div', { class: 'sum-item' },
+      h('dt', { text: label }), h('dd', {}, h('span', { class: 'sum-value num', text: String(value) }), h('span', { class: 'sum-sub', text: sub })))))));
+  for (const [title, cols, rows] of m.sections) {
+    root.append(h('section', { class: 'report-section' }, h('h2', { text: title }), rows.length
+      ? h('div', { class: 'table-wrap' }, h('table', { class: 'data-table' },
+        h('caption', { class: 'sr-only', text: title }),
+        h('thead', {}, h('tr', {}, cols.map((c) => h('th', { scope: 'col', text: c })))),
+        h('tbody', {}, rows.map((cells) => h('tr', {}, cells.map((c, i) => h('td', { 'data-label': cols[i] }, c.level ? levelBadge(c.level) : c.text)))))))
+      : h('p', { class: 'muted', text: t('report.none') })));
+  }
 }
 
-function sumItem(label, value, sub) {
-  return h('div', { class: 'sum-item' }, h('dt', { text: label }), h('dd', {}, h('span', { class: 'sum-value num', text: String(value) }), h('span', { class: 'sum-sub', text: sub })));
-}
-
-// Markdown cell escaping: plain text file, but keep tables intact.
+// Markdown export: plain-text file; cells escaped so user text cannot break the table layout.
 export function mdCell(v) {
   return String(v ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ').trim() || '—';
 }
 
 export function reportMarkdown(m, now) {
-  const L = [];
   const row = (cells) => `| ${cells.map(mdCell).join(' | ')} |`;
-  const tbl = (cols, rows) => (rows.length ? [row(cols), `|${cols.map(() => ' --- ').join('|')}|`, ...rows.map(row)] : [t('report.none')]);
-  L.push(`# ${t('report.title')} — SENTINEL`, '', t('report.generated', { date: formatDate(now.toISOString()) }), '');
+  const L = [`# ${t('report.title')} — SENTINEL`, '', t('report.generated', { date: formatDate(now.toISOString()) }), ''];
   if (m.sum.sampleCount) L.push(`> ${t('report.sampleWarning')}`, '');
-  const sm = m.sum;
-  L.push(`## ${t('report.summary')}`, '',
-    `- ${t('dash.assets')}: ${sm.assets.total} (${t('dash.assetsCritical', { n: sm.assets.critical })})`,
-    `- ${t('dash.risks')}: ${sm.risks.active} (${['critical', 'high', 'medium', 'low'].map((l) => `${t(`level.${l}`)} ${sm.risks.byLevel[l]}`).join(', ')})`,
-    `- ${t('dash.incidents')}: ${sm.incidents.open} (${t('dash.incidentsSevere', { n: sm.incidents.openHighOrCritical })})`,
-    `- ${t('dash.tasks')}: ${sm.tasks.open} (${t('dash.tasksOverdue', { n: sm.tasks.overdue })})`,
-    `- ${t('dash.completion')}: ${sm.tasks.completion === null ? t('dash.completionNone') : `${sm.tasks.completion} %`}`, '');
-  L.push(`## ${t('report.topRisks')}`, '', ...tbl([t('report.colScore'), t('report.colLevel'), t('report.colItem'), t('report.colStatus'), t('report.colOwner')],
-    m.risks.map((r) => { const sc = riskScore(r.likelihood, r.impact); return [sc, t(`level.${riskLevel(sc)}`), r.title, t(`riskStatus.${r.status}`), r.owner]; })), '');
-  L.push(`## ${t('report.openIncidents')}`, '', ...tbl([t('report.colDate'), t('f.severity'), t('report.colItem'), t('report.colStatus')],
-    m.incidents.map((x) => [x.occurredOn, t(`level.${x.severity}`), x.title, t(`incidentStatus.${x.status}`)])), '');
-  L.push(`## ${t('report.openTasks')}`, '', ...tbl([t('f.dueDate'), t('report.colItem'), t('report.colRisk'), t('report.colStatus'), t('report.colOwner')],
-    m.tasks.map((x) => [x.dueDate, x.title, m.riskName(x.riskId), t(`taskStatus.${x.status}`), x.owner])), '');
-  L.push(`## ${t('report.assetsList')}`, '', ...tbl([t('f.criticality'), t('report.colItem'), t('f.type'), t('report.colOwner')],
-    m.assets.map((a) => [t(`level.${a.criticality}`), a.name, t(`assetType.${a.type}`), a.owner])), '');
+  L.push(`## ${t('report.summary')}`, '', ...m.summary.map(([label, value, sub]) => `- ${label}: ${value} (${sub})`), '');
+  for (const [title, cols, rows] of m.sections) {
+    L.push(`## ${title}`, '');
+    if (rows.length) L.push(row(cols), `|${cols.map(() => ' --- ').join('|')}|`, ...rows.map((cells) => row(cells.map((c) => (c.level ? t(`level.${c.level}`) : c.text)))));
+    else L.push(t('report.none'));
+    L.push('');
+  }
   return L.join('\n');
-}
-
-function downloadMarkdown(m, now) {
-  download(`sentinel-report-${now.toISOString().slice(0, 10)}.md`, reportMarkdown(m, now), 'text/markdown;charset=utf-8');
 }
 
 // ---------------------------------------------------------------- Not found

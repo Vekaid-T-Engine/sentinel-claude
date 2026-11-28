@@ -58,7 +58,7 @@ test('invalid input is rejected inline and nothing is stored', async () => {
     await dlg.getByText('Please correct the highlighted fields.').waitFor();
     assert.equal(await dlg.getByLabel(/^Title/).getAttribute('aria-invalid'), 'true');
     assert.ok(await dlg.getByText('This field is required.').isVisible());
-    assert.equal(await dlg.getByText('Enter a whole number from 1 to 5.').count(), 2);
+    assert.equal(await dlg.getByText('Choose a value from 1 to 5.').count(), 2);
     assert.equal(await page.evaluate(() => document.activeElement.name), 'title', 'focus on first invalid field');
     // Credential-looking text refused
     await dlg.getByLabel(/^Title/).fill('Router password: Sup3rS3cret!');

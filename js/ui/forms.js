@@ -4,79 +4,69 @@ import { h, icon, clear, nextId, restoreFocus } from '../dom.js';
 import { t } from '../i18n.js';
 import { ENUMS, LIMITS, validators, riskScore, riskLevel, todayIso } from '../model.js';
 import * as store from '../store.js';
-import { toast, confirmDialog } from './components.js';
+import { toast, confirmDialog, trapFocus, nameOf } from './components.js';
 
 const SPECS = {
   assets: [
     ['form.groupDefine', [
-      { key: 'name', kind: 'text', label: 'f.name', required: true, max: LIMITS.title },
-      { key: 'type', kind: 'select', label: 'f.type', options: ENUMS.assetType, prefix: 'assetType', def: 'hardware' },
-      { key: 'criticality', kind: 'select', label: 'f.criticality', options: ENUMS.criticality, prefix: 'level', def: 'medium' },
+      { key: 'name', kind: 'text', required: true, max: LIMITS.title },
+      { key: 'type', kind: 'select', e: 'assetType', def: 'hardware' },
+      { key: 'criticality', kind: 'select', e: 'criticality', prefix: 'level', def: 'medium' },
     ]],
     ['form.groupTreat', [
-      { key: 'owner', kind: 'text', label: 'f.owner', max: LIMITS.owner },
-      { key: 'notes', kind: 'textarea', label: 'f.notes', max: LIMITS.text, hint: 'form.secretHint' },
+      { key: 'owner', kind: 'text', max: LIMITS.owner },
+      { key: 'notes', kind: 'textarea', max: LIMITS.text, hint: 'form.secretHint' },
     ]],
   ],
   risks: [
     ['form.groupDefine', [
-      { key: 'title', kind: 'text', label: 'f.title', required: true, max: LIMITS.title },
-      { key: 'description', kind: 'textarea', label: 'f.description', max: LIMITS.text },
+      { key: 'title', kind: 'text', required: true, max: LIMITS.title },
+      { key: 'description', kind: 'textarea', max: LIMITS.text },
     ]],
     ['form.groupAssess', [
-      { key: 'likelihood', kind: 'scale', label: 'f.likelihood', required: true, prefix: 'scale.likelihood' },
-      { key: 'impact', kind: 'scale', label: 'f.impact', required: true, prefix: 'scale.impact' },
+      { key: 'likelihood', kind: 'scale', required: true, prefix: 'scale.likelihood' },
+      { key: 'impact', kind: 'scale', required: true, prefix: 'scale.impact' },
       { kind: 'scorePreview' },
     ]],
     ['form.groupTreat', [
-      { key: 'status', kind: 'select', label: 'f.status', options: ENUMS.riskStatus, prefix: 'riskStatus', def: 'open' },
-      { key: 'treatment', kind: 'select', label: 'f.treatment', options: ENUMS.treatment, prefix: 'treatment', def: 'mitigate' },
-      { key: 'owner', kind: 'text', label: 'f.owner', max: LIMITS.owner },
+      { key: 'status', kind: 'select', e: 'riskStatus', def: 'open' },
+      { key: 'treatment', kind: 'select', e: 'treatment', def: 'mitigate' },
+      { key: 'owner', kind: 'text', max: LIMITS.owner },
     ]],
     ['form.groupLinks', [
-      { key: 'assetIds', kind: 'multi', label: 'f.assets', source: 'assets', empty: 'form.noAssets' },
+      { key: 'assetIds', kind: 'multi', source: 'assets' },
     ]],
   ],
   incidents: [
     ['form.groupDefine', [
-      { key: 'title', kind: 'text', label: 'f.title', required: true, max: LIMITS.title },
-      { key: 'occurredOn', kind: 'date', label: 'f.occurredOn', required: true, def: () => todayIso() },
-      { key: 'severity', kind: 'select', label: 'f.severity', options: ENUMS.severity, prefix: 'level', def: 'medium' },
-      { key: 'status', kind: 'select', label: 'f.status', options: ENUMS.incidentStatus, prefix: 'incidentStatus', def: 'open' },
+      { key: 'title', kind: 'text', required: true, max: LIMITS.title },
+      { key: 'occurredOn', kind: 'date', required: true, def: () => todayIso() },
+      { key: 'severity', kind: 'select', e: 'severity', prefix: 'level', def: 'medium' },
+      { key: 'status', kind: 'select', e: 'incidentStatus', def: 'open' },
     ]],
     ['form.groupTreat', [
-      { key: 'description', kind: 'textarea', label: 'f.description', max: LIMITS.text, hint: 'form.secretHint' },
-      { key: 'actions', kind: 'textarea', label: 'f.actions', max: LIMITS.text },
+      { key: 'description', kind: 'textarea', max: LIMITS.text, hint: 'form.secretHint' },
+      { key: 'actions', kind: 'textarea', max: LIMITS.text },
     ]],
     ['form.groupLinks', [
-      { key: 'assetIds', kind: 'multi', label: 'f.assets', source: 'assets', empty: 'form.noAssets' },
-      { key: 'riskIds', kind: 'multi', label: 'f.risks', source: 'risks', empty: 'form.noRisks' },
+      { key: 'assetIds', kind: 'multi', source: 'assets' },
+      { key: 'riskIds', kind: 'multi', source: 'risks' },
     ]],
   ],
   tasks: [
     ['form.groupDefine', [
-      { key: 'title', kind: 'text', label: 'f.title', required: true, max: LIMITS.title },
+      { key: 'title', kind: 'text', required: true, max: LIMITS.title },
       { key: 'riskId', kind: 'riskSelect', label: 'f.risk', required: true },
     ]],
     ['form.groupTreat', [
-      { key: 'status', kind: 'select', label: 'f.status', options: ENUMS.taskStatus, prefix: 'taskStatus', def: 'todo' },
-      { key: 'dueDate', kind: 'date', label: 'f.dueDate' },
-      { key: 'owner', kind: 'text', label: 'f.owner', max: LIMITS.owner },
-      { key: 'notes', kind: 'textarea', label: 'f.notes', max: LIMITS.text, hint: 'form.secretHint' },
+      { key: 'status', kind: 'select', e: 'taskStatus', def: 'todo' },
+      { key: 'dueDate', kind: 'date' },
+      { key: 'owner', kind: 'text', max: LIMITS.owner },
+      { key: 'notes', kind: 'textarea', max: LIMITS.text, hint: 'form.secretHint' },
     ]],
   ],
 };
 
-const TITLES = {
-  assets: ['assets.new', 'assets.editTitle'],
-  risks: ['risks.new', 'risks.editTitle'],
-  incidents: ['incidents.new', 'incidents.editTitle'],
-  tasks: ['tasks.new', 'tasks.editTitle'],
-};
-
-function labelOf(rec) {
-  return rec.name || rec.title || '';
-}
 
 export function openForm(collection, { record = null, preset = {} } = {}) {
   const dlg = document.getElementById('form-dialog');
@@ -100,10 +90,6 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
     return v;
   }
 
-  function ctx() {
-    const s = store.getState();
-    return { assetIds: new Set(s.assets.map((a) => a.id)), riskIds: new Set(s.risks.map((r) => r.id)) };
-  }
 
   function showErrors(errors, only = null) {
     for (const [k, c] of Object.entries(controls)) {
@@ -148,24 +134,24 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
     if (spec.kind === 'text' || spec.kind === 'date') {
       input = h('input', {
         id, name: spec.key, type: spec.kind, value: String(value), maxlength: spec.max ? String(spec.max) : null,
-        autocomplete: 'off', spellcheck: spec.kind === 'text' ? 'true' : null,
+        autocomplete: 'off',
         'aria-describedby': describedBy, 'aria-required': spec.required ? 'true' : null,
       });
       get = () => input.value;
-      wrap = h('div', { class: 'field' }, h('label', { for: id }, t(spec.label), reqMark), input, hint, errEl);
+      wrap = h('div', { class: 'field' }, h('label', { for: id }, t(spec.label || `f.${spec.source || spec.key}`), reqMark), input, hint, errEl);
     } else if (spec.kind === 'textarea') {
       input = h('textarea', { id, name: spec.key, rows: '3', maxlength: String(spec.max), 'aria-describedby': describedBy });
       input.value = String(value);
       get = () => input.value;
-      wrap = h('div', { class: 'field' }, h('label', { for: id }, t(spec.label), h('span', { class: 'opt', text: ` (${t('form.optional')})` })), input, hint, errEl);
+      wrap = h('div', { class: 'field' }, h('label', { for: id }, t(spec.label || `f.${spec.source || spec.key}`), h('span', { class: 'opt', text: ` (${t('form.optional')})` })), input, hint, errEl);
     } else if (spec.kind === 'select' || spec.kind === 'riskSelect') {
       const opts = spec.kind === 'riskSelect'
-        ? [h('option', { value: '', text: t('f.choose') }), ...state.risks.map((r) => h('option', { value: r.id, text: labelOf(r) }))]
-        : spec.options.map((o) => h('option', { value: o, text: t(`${spec.prefix}.${o}`) }));
+        ? [h('option', { value: '', text: t('f.choose') }), ...state.risks.map((r) => h('option', { value: r.id, text: nameOf(r) }))]
+        : ENUMS[spec.e].map((o) => h('option', { value: o, text: t(`${spec.prefix || spec.e}.${o}`) }));
       input = h('select', { id, name: spec.key, 'aria-describedby': describedBy, 'aria-required': spec.required ? 'true' : null }, opts);
       input.value = String(value);
       get = () => input.value;
-      wrap = h('div', { class: 'field' }, h('label', { for: id }, t(spec.label), reqMark), input, errEl);
+      wrap = h('div', { class: 'field' }, h('label', { for: id }, t(spec.label || `f.${spec.source || spec.key}`), reqMark), input, errEl);
     } else if (spec.kind === 'scale') {
       const meaning = h('p', { class: 'scale-meaning', 'aria-hidden': 'true' });
       const radios = [1, 2, 3, 4, 5].map((n) => {
@@ -182,7 +168,7 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
       };
       input = radios[0].querySelector('input');
       const fs = h('fieldset', { class: 'scale', 'aria-describedby': errId },
-        h('legend', {}, t(spec.label), reqMark), h('div', { class: 'segs' }, radios), meaning, errEl);
+        h('legend', {}, t(spec.label || `f.${spec.source || spec.key}`), reqMark), h('div', { class: 'segs' }, radios), meaning, errEl);
       fs.addEventListener('change', () => { setMeaning(); updatePreview(); });
       wrap = fs;
       setTimeout(setMeaning, 0);
@@ -195,12 +181,12 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
         const cid = nextId('c');
         return h('div', { class: 'check' },
           h('input', { type: 'checkbox', id: cid, value: rec.id, checked: selected.has(rec.id) }),
-          h('label', { for: cid, text: labelOf(rec) }));
+          h('label', { for: cid, text: nameOf(rec) }));
       });
       get = () => boxes.map((b) => b.querySelector('input')).filter((c) => c.checked).map((c) => c.value);
       const fs = h('fieldset', { class: 'multi', 'aria-describedby': errId },
-        h('legend', { text: t(spec.label) }),
-        boxes.length ? h('div', { class: 'checks' }, boxes) : h('p', { class: 'muted', text: t(spec.empty) }),
+        h('legend', { text: t(spec.label || `f.${spec.source || spec.key}`) }),
+        boxes.length ? h('div', { class: 'checks' }, boxes) : h('p', { class: 'muted', text: t(`form.no${spec.source[0].toUpperCase()}${spec.source.slice(1)}`) }),
         errEl);
       input = boxes[0] ? boxes[0].querySelector('input') : fs;
       controls[spec.key] = { get, errEl, focusEl: input, wrap: fs };
@@ -217,7 +203,7 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
 
   const form = h('form', { class: 'sheet-form', novalidate: true },
     h('header', { class: 'sheet-head' },
-      h('h2', { id: 'form-title', text: t(TITLES[collection][record ? 1 : 0]) }),
+      h('h2', { id: 'form-title', text: t(`${collection}.${record ? 'editTitle' : 'new'}`) }),
       closeBtn),
     body,
     h('footer', { class: 'sheet-foot' }, formError, h('div', { class: 'actions' }, cancelBtn, saveBtn)));
@@ -229,14 +215,14 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
     // For groups, wait until focus leaves the whole group.
     if (e.relatedTarget && controls[key].wrap.contains(e.relatedTarget)) return;
     touched.add(key);
-    showErrors(validators[collection](values(), ctx()).errors, touched);
+    showErrors(validators[collection](values(), store.linkContext()).errors, touched);
   });
   form.addEventListener('input', (e) => {
     dirty = true;
     // Once shown, an error disappears as soon as the value becomes valid.
     const key = Object.keys(controls).find((k) => controls[k].wrap.contains(e.target));
     if (key && controls[key].wrap.classList.contains('has-error')) {
-      showErrors(validators[collection](values(), ctx()).errors, touched);
+      showErrors(validators[collection](values(), store.linkContext()).errors, touched);
     }
   });
   form.addEventListener('change', () => { dirty = true; });
@@ -244,7 +230,7 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (saving) return;
-    const res = validators[collection](values(), ctx());
+    const res = validators[collection](values(), store.linkContext());
     for (const k of Object.keys(controls)) touched.add(k);
     showErrors(res.errors);
     if (!res.ok) {
@@ -304,6 +290,7 @@ export function openForm(collection, { record = null, preset = {} } = {}) {
   dlg.addEventListener('cancel', onCancel);
 
   clear(dlg).append(form);
+  trapFocus(dlg);
   dlg.showModal();
   updatePreview();
   const first = Object.values(controls)[0];

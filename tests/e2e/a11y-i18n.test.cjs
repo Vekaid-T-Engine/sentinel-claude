@@ -68,6 +68,8 @@ test('keyboard: skip link, focus on navigation, dialog focus trap and return', a
     assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+    // Regression: the skip link must not be treated as a route (was rendering "Page not found").
+    assert.equal(await page.locator('#page-title').textContent(), 'Overview');
     // Navigate with keyboard to Risks: focus moves to the page heading
     await page.locator('nav a[href="#/risks"]').focus();
     await page.keyboard.press('Enter');
@@ -118,7 +120,7 @@ test('French / English switching updates content, lang attribute and persists', 
     await page.reload();
     await page.getByRole('heading', { name: 'Registre des risques' }).waitFor();
     // No untranslated English left in visible UI chrome
-    const text = await page.locator('nav, .page-head, .filters').innerText();
+    const text = (await page.locator('#nav').innerText()) + (await page.locator('.page-head').innerText()) + (await page.locator('.filters').innerText());
     for (const w of ['Overview', 'Assets', 'Search', 'Status', 'Add risk']) assert.ok(!text.includes(w), `"${w}" untranslated`);
     // Browser language detection for first visit
     await page.evaluate(() => localStorage.clear());

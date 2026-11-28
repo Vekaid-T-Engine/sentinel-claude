@@ -5,10 +5,10 @@ import { todayIso } from './model.js';
 const TEXT = {
   en: {
     a: [
-      ['Front-desk laptop', 'hardware', 'high', 'Office manager', 'Example record. Shared by reception staff.'],
-      ['Accounting software', 'software', 'critical', 'Owner', 'Example record. Contains invoices and payroll.'],
-      ['Shared cloud drive', 'cloud', 'high', 'Owner', 'Example record.'],
-      ['Office Wi-Fi router', 'network', 'medium', 'IT contractor', 'Example record.'],
+      ['Front-desk laptop', 'hardware', 'high', 'Office manager', 'Shared by reception staff.'],
+      ['Accounting software', 'software', 'critical', 'Owner', 'Contains invoices and payroll.'],
+      ['Shared cloud drive', 'cloud', 'high', 'Owner', ''],
+      ['Office Wi-Fi router', 'network', 'medium', 'IT contractor', ''],
     ],
     r: [
       ['Phishing leads to account takeover', 'Staff receive convincing e-mails asking for log-ins.', 4, 4, 'mitigating', 'mitigate', 'Owner', [1, 2]],
@@ -30,10 +30,10 @@ const TEXT = {
   },
   fr: {
     a: [
-      ['Ordinateur portable de l’accueil', 'hardware', 'high', 'Responsable administratif', 'Exemple. Partagé par l’accueil.'],
-      ['Logiciel de comptabilité', 'software', 'critical', 'Gérant', 'Exemple. Contient factures et paie.'],
-      ['Espace de stockage cloud partagé', 'cloud', 'high', 'Gérant', 'Exemple.'],
-      ['Routeur Wi-Fi du bureau', 'network', 'medium', 'Prestataire informatique', 'Exemple.'],
+      ['Ordinateur portable de l’accueil', 'hardware', 'high', 'Responsable administratif', 'Partagé par l’accueil.'],
+      ['Logiciel de comptabilité', 'software', 'critical', 'Gérant', 'Contient factures et paie.'],
+      ['Espace de stockage cloud partagé', 'cloud', 'high', 'Gérant', ''],
+      ['Routeur Wi-Fi du bureau', 'network', 'medium', 'Prestataire informatique', ''],
     ],
     r: [
       ['Hameçonnage menant au vol de compte', 'Des e-mails crédibles demandent les identifiants.', 4, 4, 'mitigating', 'mitigate', 'Gérant', [1, 2]],

@@ -278,7 +278,7 @@ progress::-moz-progress-bar { background: var(--ok); border-radius: 999px; }
 }
 .card-main { grid-area: main; display: grid; gap: 8px; min-width: 0; }
 .card-side { grid-area: side; }
-.card-title { overflow-wrap: anywhere; }
+.card-title { overflow-wrap: anywhere; font-size: 1rem; font-weight: 620; }
 .card-text { color: var(--ink-2); font-size: .9375rem; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .card-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 10px; margin: 0 -2px; }
@@ -393,7 +393,7 @@ dialog::backdrop { background: rgb(10 12 16 / 48%); }
 .badge { white-space: nowrap; }
 @media (max-width: 599px) {
   /* Stacked rows on phones: each cell shows its column label; no mid-word breaking. */
-  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .data-table thead { display: none; } /* labels are repeated in each cell (data-label) */
   .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
   .data-table tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .data-table tr:last-child { border-bottom: 0; }
@@ -465,7 +465,7 @@ dialog::backdrop { background: rgb(10 12 16 / 48%); }
   .view { animation: none !important; gap: 14pt; }
   .report-section { break-inside: avoid-page; }
   .data-table tr { break-inside: avoid; }
-  .data-table { display: table !important; } .data-table thead { display: table-header-group !important; position: static; width: auto; height: auto; clip: auto; }
+  .data-table { display: table !important; } .data-table thead { display: table-header-group !important; }
   .data-table tbody { display: table-row-group !important; } .data-table tr { display: table-row !important; padding: 0; }
   .data-table td { display: table-cell !important; padding: 6px 8px; border-bottom: 1px solid #bbb; } .data-table td::before { content: none; }
   .table-wrap { overflow: visible; border-color: #999; }

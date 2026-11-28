@@ -3,6 +3,28 @@ import { h, icon, clear, restoreFocus } from '../dom.js';
 import { t } from '../i18n.js';
 import { riskLevel, riskScore } from '../model.js';
 
+// Keep Tab / Shift+Tab cycling inside an open modal dialog (the browser would otherwise move
+// focus to its own UI after the last control).
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+export function trapFocus(dlg) {
+  if (dlg.dataset.trap) return;
+  dlg.dataset.trap = '1';
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    // Radio groups are one tab stop (the checked radio, else the first of the group).
+    const tabbable = [...dlg.querySelectorAll(FOCUSABLE)].filter((el) => el.type !== 'radio'
+      || (el.form || dlg).querySelector(`input[name="${CSS.escape(el.name)}"]:checked`) === el
+      || (!el.form?.querySelector(`input[name="${CSS.escape(el.name)}"]:checked`) && dlg.querySelector(`input[name="${CSS.escape(el.name)}"]`) === el));
+    if (!tabbable.length) return;
+    const first = tabbable[0];
+    const last = tabbable[tabbable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+}
+
+export const nameOf = (rec) => (rec ? rec.name || rec.title : '');
+
 export function toast(message, { action } = {}) {
   const region = document.getElementById('toasts');
   const el = h('div', { class: 'toast' }, h('span', { text: message }));
@@ -41,6 +63,7 @@ export function confirmDialog({ title, lines = [], confirmLabel, danger = true }
     cancelBtn.addEventListener('click', () => finish(false));
     okBtn.addEventListener('click', () => finish(true));
     dlg.addEventListener('close', () => finish(false), { once: true });
+    trapFocus(dlg);
     dlg.showModal();
     cancelBtn.focus(); // safe default: destructive action needs a deliberate choice
   });

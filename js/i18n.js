@@ -5,8 +5,6 @@ export const LANGS = ['fr', 'en'];
 
 export const DICT = {
   en: {
-    'app.name': 'SENTINEL',
-    'app.tagline': 'Cybersecurity register for small businesses',
     'skip': 'Skip to content',
     'nav.main': 'Main navigation',
     'nav.dashboard': 'Overview',
@@ -16,7 +14,6 @@ export const DICT = {
     'nav.tasks': 'Tasks',
     'nav.report': 'Report',
     'nav.data': 'Data & settings',
-    'lang.switch': 'Français',
     'lang.switchLabel': 'Passer en français',
     'theme.label': 'Theme',
     'theme.system': 'System',
@@ -67,7 +64,6 @@ export const DICT = {
     'list.delete': 'Delete',
     'list.editNamed': 'Edit {name}',
     'list.deleteNamed': 'Delete {name}',
-    'list.updated': 'Updated {date}',
 
     'assets.title': 'Assets',
     'assets.add': 'Add asset',
@@ -84,11 +80,9 @@ export const DICT = {
     'risks.new': 'New risk',
     'risks.editTitle': 'Edit risk',
     'risks.score': 'Score {score} / 25',
-    'risks.scoreShort': 'Score',
     'risks.tasks': '{done}/{total} tasks done',
     'risks.noTask': 'No remediation task',
     'risks.filtered': 'Filtered: likelihood {l}, impact {i}',
-    'risks.sortScore': 'Highest score first',
     'risks.addTask': 'Add task',
 
     'incidents.title': 'Incident log',
@@ -154,7 +148,7 @@ export const DICT = {
     'err.required': 'This field is required.',
     'err.tooLong': 'Too long.',
     'err.invalidChoice': 'Choose a value from the list.',
-    'err.invalidRange': 'Enter a whole number from 1 to 5.',
+    'err.invalidRange': 'Choose a value from 1 to 5.',
     'err.invalidDate': 'Enter a valid date.',
     'err.invalidRef': 'Linked record no longer exists.',
     'err.invalidType': 'Invalid value.',
@@ -286,8 +280,6 @@ export const DICT = {
     'update.reload': 'Reload',
   },
   fr: {
-    'app.name': 'SENTINEL',
-    'app.tagline': 'Registre de cybersécurité pour petites entreprises',
     'skip': 'Aller au contenu',
     'nav.main': 'Navigation principale',
     'nav.dashboard': 'Synthèse',
@@ -297,7 +289,6 @@ export const DICT = {
     'nav.tasks': 'Tâches',
     'nav.report': 'Rapport',
     'nav.data': 'Données et réglages',
-    'lang.switch': 'English',
     'lang.switchLabel': 'Switch to English',
     'theme.label': 'Thème',
     'theme.system': 'Système',
@@ -348,7 +339,6 @@ export const DICT = {
     'list.delete': 'Supprimer',
     'list.editNamed': 'Modifier {name}',
     'list.deleteNamed': 'Supprimer {name}',
-    'list.updated': 'Mis à jour le {date}',
 
     'assets.title': 'Actifs',
     'assets.add': 'Ajouter un actif',
@@ -365,11 +355,9 @@ export const DICT = {
     'risks.new': 'Nouveau risque',
     'risks.editTitle': 'Modifier le risque',
     'risks.score': 'Score {score} / 25',
-    'risks.scoreShort': 'Score',
     'risks.tasks': '{done}/{total} tâches terminées',
     'risks.noTask': 'Aucune tâche de remédiation',
     'risks.filtered': 'Filtre : probabilité {l}, impact {i}',
-    'risks.sortScore': 'Score le plus élevé d’abord',
     'risks.addTask': 'Ajouter une tâche',
 
     'incidents.title': 'Journal des incidents',
@@ -435,7 +423,7 @@ export const DICT = {
     'err.required': 'Ce champ est obligatoire.',
     'err.tooLong': 'Texte trop long.',
     'err.invalidChoice': 'Choisissez une valeur de la liste.',
-    'err.invalidRange': 'Saisissez un nombre entier de 1 à 5.',
+    'err.invalidRange': 'Choisissez une valeur de 1 à 5.',
     'err.invalidDate': 'Saisissez une date valide.',
     'err.invalidRef': 'L’élément lié n’existe plus.',
     'err.invalidType': 'Valeur invalide.',

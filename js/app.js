@@ -20,7 +20,11 @@ const ROUTES = {
 const view = document.getElementById('view');
 let lastRoute = null;
 
+// Only "#/…" hashes are routes; plain anchors (e.g. the skip link) never change the screen.
+const isRoute = () => location.hash === '' || location.hash === '#' || location.hash.startsWith('#/');
+
 function parseHash() {
+  if (!isRoute()) return { path: lastRoute ?? '', params: new URLSearchParams() };
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query = ''] = raw.split('?');
   return { path: path.replace(/\/$/, ''), params: new URLSearchParams(query) };
@@ -83,7 +87,6 @@ function applyStaticI18n() {
   const btn = document.getElementById('lang-toggle');
   btn.setAttribute('aria-label', `${other} — ${t('lang.switchLabel')}`);
   btn.setAttribute('lang', getLang() === 'fr' ? 'en' : 'fr');
-  document.querySelector('meta[name="description"]').setAttribute('content', `SENTINEL — ${t('app.tagline')}`);
 }
 
 function changeLang(lang) {
@@ -131,7 +134,12 @@ async function boot() {
     return;
   }
   store.subscribe(() => render());
+  document.querySelector('.skip').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('main').focus();
+  });
   window.addEventListener('hashchange', () => {
+    if (!isRoute()) return;
     const { path } = parseHash();
     const changedScreen = path !== lastRoute;
     lastRoute = path;
