@@ -1,18 +1,19 @@
-# Evidence — SENTINEL 1.0.1
+# Evidence — SENTINEL 1.0.4
 
-All results below were **measured in this environment** (Linux cloud container, headless Chromium 1243 via Playwright, Node 22.23.5) on a local server bound to 127.0.0.1. Nothing was run on a physical device, in Safari/WebKit, or on a public deployment. Raw outputs are in `evidence/`.
+All results were **measured**, either in this Linux cloud container (headless Chromium 1243, Node 22.23.5, local server on 127.0.0.1), in GitHub Actions (ubuntu-latest, Chromium and WebKit through Playwright 1.63.0), or against the public URL. Nothing was run on a physical device. Raw outputs are in `evidence/`.
 
 ## Status at a glance
 
 | Stage | Status |
 |---|---|
 | Implemented | ✅ every feature in the brief |
-| Tested automatically | ✅ 27/27 gate · 37/37 unit · 26/26 e2e (Chromium, including 4 emulated mobile profiles) |
+| Tested automatically | ✅ 27/27 gate · 37/37 unit · e2e **Chromium 27/27** (local and CI) · e2e **WebKit 26/27 + 1 skipped** (CI) |
 | Independent review | ✅ done in two passes: 7 confirmed findings (2 high), all fixed. Re-verification confirmed the fixes and found 1 new low defect (R8), also fixed with a test |
-| Merged | Local git `main` only (no remote) |
-| Deployed | ❌ not authorised, so none |
+| Merged | `main` of https://github.com/Vekaid-T-Engine/sentinel-claude |
+| Deployed | ✅ https://vekaid-t-engine.github.io/sentinel-claude/ (1.0.4), verified 23/24 on the public URL, 0 failed, 1 not verifiable from this network |
 | Mobile | Device **emulation** only (viewport, DPR, touch, UA): iPhone SE, iPhone 13, Pixel 7, iPad Mini, all passing (`tests/e2e/mobile.test.cjs`, `evidence/screenshots-mobile-chromium/`). No physical device |
-| WebKit | WebKit download is blocked by this environment's network policy, so it runs in GitHub Actions CI (see the deployment section once published) |
+| WebKit | ✅ in GitHub Actions: 26 passed, 1 skipped (offline + service worker, which Playwright WebKit on Linux does not support), so **offline in WebKit/Safari is not verified** |
+| Physical iPhone | ❌ not verified by me. Checklist below |
 
 ## Acceptance criteria → proof
 
@@ -76,3 +77,40 @@ Residual (not fixed, minor): the counts shown in a delete confirmation are compu
 ## Screenshots (real captures, Chromium, `evidence/screenshots/`)
 
 `{320,390,430,768,1440}-{dashboard,assets,risks,incidents,tasks,report,data}.png` with sample data, `*-risk-form-errors.png`, `390-dark-fr-*.png`, `390-first-run-empty.png`.
+
+## Public deployment (1.0.4)
+
+- URL: https://vekaid-t-engine.github.io/sentinel-claude/ (GitHub Pages, branch `gh-pages`, published by CI run 46185498876 on commit `a4878f0`: gate ✓, e2e Chromium ✓, e2e WebKit ✓, deploy ✓).
+- `scripts/verify-deployment.cjs` on the live URL (`evidence/deployment/report.json`, `public-url-390.png`): **23/24 passed, 0 failed, 1 not verifiable here**.
+  - Passed: 12 files served with HTTP 200 and correct types, `noindex`, no repository internals published (`package.json` and tests return 404), relative manifest scope, app boots, CSP meta enforced, service worker controls the page, **offline reload with data intact**, CRUD, **refuses to render inside a third-party frame**, no JS errors, no third-party requests.
+  - Not verifiable here: the HTTP → HTTPS redirect, because this network's egress proxy relays HTTPS only. GitHub Pages sends `Strict-Transport-Security: max-age=31556952`.
+- Headers actually served by GitHub Pages: HSTS yes; CSP header, `X-Frame-Options`, `nosniff` and `Referrer-Policy` no. Compensations are listed in SECURITY.md.
+- Lighthouse 12.6.1 on the **public URL** (lab, through this environment's proxy; not field data):
+
+| | Perf | A11y | Best practices | SEO | FCP | LCP | TBT | CLS | Transfer |
+|---|---|---|---|---|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 60* | 1.0 s | 1.1 s | 0 ms | 0 | 53 KiB |
+| Desktop | 100 | 100 | 100 | 60* | 0.2 s | 0.3 s | 0 ms | 0 | 53 KiB |
+
+\*`noindex` on purpose.
+
+- CI results per engine: `evidence/ci/e2e-chromium-run46185498876.txt`, `evidence/ci/e2e-webkit-run46185498876.txt`. CI artifacts (screenshots per engine) are kept 30 days on GitHub.
+
+### Found by WebKit and by deployment, then fixed
+
+| Finding | Fix |
+|---|---|
+| Playwright's screenshot style injection blocked by our CSP in WebKit (test artefact) | Ignored only inside the screenshot window (`snap()`) |
+| Service-worker fetch aborted during test reloads | Registration moved after `load` |
+| axe measured contrast mid-animation in WebKit | axe waits for animations to finish |
+| Offline + service worker unsupported by Playwright WebKit on Linux | Skipped for WebKit, reported as **not verified** |
+| **Clickjacking possible on GitHub Pages** (no anti-framing header) | Frame guard + test R9 + public check |
+| Actions token cannot create the Pages site | Deployment through the `gh-pages` branch; the owner enabled Pages once |
+
+### Checklist for the owner's iPhone (not done by me)
+
+1. Open the URL in Safari: the overview appears, no error.
+2. Share → *Add to Home Screen*: the SENTINEL icon appears. Open it: it runs full screen.
+3. Load the sample data, then switch on airplane mode, close and reopen the app: data and screens still work.
+4. Make an edit offline, turn the network back on: the edit is still there.
+5. Data & settings → Export backup: a JSON file is offered.

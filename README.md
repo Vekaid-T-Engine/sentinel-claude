@@ -2,6 +2,8 @@
 
 **Offline cybersecurity register for small businesses — French / English PWA.**
 
+**Live:** https://vekaid-t-engine.github.io/sentinel-claude/ · **Repository:** https://github.com/Vekaid-T-Engine/sentinel-claude
+
 SENTINEL helps a small team keep track of what it must protect, what could go wrong, what did go wrong and what is being done about it, without an account, a server or a subscription.
 
 - **Overview**: counts derived from your records (assets, active risks, open incidents, open/overdue tasks, remediation progress), a 5×5 risk matrix you can click to filter, and next steps computed from real data. Nothing is invented: with no data the screen shows an empty state, and progress is “—” when there is no task.
@@ -82,6 +84,6 @@ More: [ARCHITECTURE](docs/ARCHITECTURE.md) · [SECURITY](SECURITY.md) · [Releas
 
 - No synchronisation between devices. Each browser keeps its own data, so use backup/restore to move it.
 - No encryption at rest. Anyone with access to the device and browser profile can read the data.
-- Not tested on a physical iPhone/Android device or in Safari/WebKit. Only Chromium was tested (see evidence).
-- Not deployed publicly: no publication was authorised for this challenge.
+- Tested on Chromium and WebKit (CI) and with mobile device emulation. **Not tested on a physical iPhone/Android device.**
+- Hosted on GitHub Pages, which cannot send security headers (CSP header, frame-ancestors, nosniff). The CSP is applied through `<meta>`, and the app refuses to render inside a frame. See SECURITY.md.
 - No licence has been chosen yet (`UNLICENSED`). The owner decides.

@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.4 — 2026-11-28 (public deployment)
+
+- **Published**: https://vekaid-t-engine.github.io/sentinel-claude/, deployed by CI from `main` only when the gate and the Chromium and WebKit suites are green (publishes the `gh-pages` branch).
+- **Anti-clickjacking**: GitHub Pages cannot send `frame-ancestors`/`X-Frame-Options`, so the app refuses to render inside a frame (shows a notice, no controls). Regression test R9 is engine-independent, and the public URL is checked too.
+- Public deployment verifier (`scripts/verify-deployment.cjs`) uses the environment proxy and checks framing.
+
 ## 1.0.3 — 2026-11-28 (WebKit CI fixes, deployment)
 
 - First WebKit run in CI: 18/26 passed. Causes: Playwright injecting a style into the page for screenshots, which the strict CSP blocked (tests now use `caret: 'initial'`); an aborted service-worker fetch during test reloads (the service worker now registers after `load`); offline + service worker unsupported by Playwright WebKit on Linux (that test is skipped for WebKit and reported as not verified).

@@ -33,12 +33,12 @@
   35:53  warning  Unsafe Regular Expression      security/detect-unsafe-regex
 
 /home/user/sentinel/js/i18n.js
-  587:15  warning  Generic Object Injection Sink        security/detect-object-injection
-  587:15  warning  Generic Object Injection Sink        security/detect-object-injection
-  587:37  warning  Generic Object Injection Sink        security/detect-object-injection
-  588:35  warning  Generic Object Injection Sink        security/detect-object-injection
-  588:35  warning  Generic Object Injection Sink        security/detect-object-injection
-  589:66  warning  Function Call Object Injection Sink  security/detect-object-injection
+  589:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  589:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  589:37  warning  Generic Object Injection Sink        security/detect-object-injection
+  590:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  590:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  591:66  warning  Function Call Object Injection Sink  security/detect-object-injection
 
 /home/user/sentinel/js/integrity.js
   12:19  warning  Generic Object Injection Sink  security/detect-object-injection
@@ -127,23 +127,23 @@
   97:43  warning  Found statSync from package "node:fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
 
 /home/user/sentinel/scripts/serve.mjs
-  48:24  warning  Found stat from package "node:fs/promises" with non literal argument at index 0      security/detect-non-literal-fs-filename
-  53:24  warning  Found readFile from package "node:fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  50:24  warning  Found stat from package "node:fs/promises" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  55:24  warning  Found readFile from package "node:fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
 /home/user/sentinel/scripts/verify-deployment.cjs
    9:26  warning  Unsafe Regular Expression                                                   security/detect-unsafe-regex
   19:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
-  77:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  95:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
 /home/user/sentinel/tests/e2e/a11y-i18n.test.cjs
    7:13  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
-  58:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
-  59:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  60:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  61:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
 /home/user/sentinel/tests/e2e/helpers.cjs
   22:25  warning  Generic Object Injection Sink                     security/detect-object-injection
-  48:31  warning  Generic Object Injection Sink                     security/detect-object-injection
-  65:40  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+  57:31  warning  Generic Object Injection Sink                     security/detect-object-injection
+  74:40  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
 
 /home/user/sentinel/tests/e2e/links-backup.test.cjs
   107:29  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
@@ -156,8 +156,8 @@
 
 /home/user/sentinel/tests/e2e/responsive-pwa.test.cjs
    26:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0     security/detect-non-literal-fs-filename
-  185:17  warning  Found statSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
-  191:18  warning  Found readFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  187:17  warning  Found statSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  193:18  warning  Found readFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
 /home/user/sentinel/tests/unit/backup.test.mjs
   14:22  warning  Function Call Object Injection Sink  security/detect-object-injection

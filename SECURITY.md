@@ -30,7 +30,10 @@ Not applicable (no backend): sessions/cookies, CSRF, SSRF, CORS, OAuth, multi-te
 
 ## Recommended production headers
 
-GitHub Pages cannot set custom headers. There, the `<meta>` CSP and referrer policy apply, but `frame-ancestors`, `X-Frame-Options`, `nosniff` and `Permissions-Policy` do not. On a host that supports headers (Netlify `_headers`, Cloudflare Pages, nginx), send the values from `scripts/serve.mjs`:
+GitHub Pages cannot set custom headers. Measured on the live site (`evidence/deployment/report.json`), it sends `Strict-Transport-Security: max-age=31556952` but **no** CSP header, `X-Frame-Options`, `X-Content-Type-Options` or `Referrer-Policy`. Compensations in place:
+- the CSP `<meta>` is enforced (script/style `'self'` only, `object-src 'none'`, `base-uri 'none'`) and `<meta name="referrer" content="no-referrer">` applies;
+- **anti-clickjacking**: the app refuses to render inside a frame (`window.top !== window.self`). Verified by test R9 (Chromium + WebKit, on a server without anti-framing headers) and on the public URL;
+- `nosniff`: Pages serves correct MIME types and the app loads only its own files, so the risk is low but not zero. On a host that supports headers (Netlify `_headers`, Cloudflare Pages, nginx), send the values from `scripts/serve.mjs`:
 
 ```
 Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'

@@ -17,7 +17,7 @@ Source: `VEKAID_Workflow_Universel_V6.pdf` (54 pages), read in full before any c
 | 11 | Studio / Release & Discover | P | Build → Test → Secure → Deploy → Prove applied. Discover (SEO) N/A: private tool, kept `noindex` (ch. 55/59) |
 | 12 | Security & quality | A | HTTPS-ready static app, no API keys, no `eval`, no `_blank` links, `no-referrer`, versioned SW, **strict** CSP (no inline), no pentest claimed |
 | 13 | Quality Gate | A | `scripts/quality-gate.mjs`: 27 checks covering every item listed (PWA files, manifest, secrets, eval, CSP, noopener, versioning, SW references, size budgets) plus JS syntax, i18n keys and dependencies. 27/27 |
-| 14 | GitHub workflow & deploy | P | Version bump points kept consistent (checked by the gate), local git commits. Push/Pages **not done**: no publication authorisation (brief) |
+| 14 | GitHub workflow & deploy | A | Version, asset query and SW cache bumped together (gate-checked). Pushed to `Vekaid-T-Engine/sentinel-claude`. CI (gate + Chromium + WebKit) green before every Pages publication. Public URL verified |
 | 15 | Clean-up rule | A | Replaced rather than stacked: report view/Markdown merged into one model, dead keys/functions removed, one keyframe per purpose |
 | 16 | Video analysis workflow | N/A | No video supplied for this challenge |
 | 17 | Reusable client workflow | A | Discovery → Scope → Design System → Build → Test → Secure → Deploy (package) → Prove → Iterate (CHALLENGE_LOG) |
@@ -39,10 +39,10 @@ Source: `VEKAID_Workflow_Universel_V6.pdf` (54 pages), read in full before any c
 | 33 | Architecture by profile | A | PWA profile: versioned cache, local storage, migrations, offline, backups |
 | 34 | Universal security — design | A | Assets, data, flows, trust boundaries and threats mapped in SECURITY.md. Deny by default (allow-lists) |
 | 35 | Universal security — implementation | A | Schema validation with size limits, contextual output encoding (text nodes), restrictive CSP, controlled imported files, no mass assignment, no arbitrary deserialisation, real headers verified, dependencies locked and audited |
-| 36 | Universal security — operations | P | CI file with least privilege (`contents: read`) is written but **not executed** (no remote). Static analysis, secrets scan, audit and restore test executed locally |
+| 36 | Universal security — operations | A | CI with least privilege (`contents: read`, `contents: write` only for the deploy job) runs the gate, ESLint, audit, and e2e on 2 engines. Rollback = redeploy a previous commit |
 | 37 | Identity, UI & motion | A | Own tokens and states (empty, error, loading via `aria-busy`, success, partial); visible focus, keyboard, contrast (axe), zoom not blocked, interruptible transitions, reduced motion |
 | 38 | Data, content & compliance | A | No invented figures, reviews or results; sample data fictional and labelled; privacy disclosure. Legal review N/A (no publication) |
-| 39 | Production & operations | P | Unit, integration, e2e, responsive, a11y and performance tests done. Deployment, monitoring and rollback N/A until publication is authorised |
+| 39 | Production & operations | P | Deployment verified separately from CI success (public verifier, Lighthouse on the live URL). No monitoring service (none free without tracking) |
 | 40 | AI & orchestration | A | Bounded ticket to an independent review agent; outputs treated as drafts and verified; zero extra cost |
 | 41 | Capitalisation register | N/A | No video sources in this challenge |
 | 42 | Inventory of 35 videos | N/A | VEKAID sources, not supplied |
@@ -53,7 +53,7 @@ Source: `VEKAID_Workflow_Universel_V6.pdf` (54 pages), read in full before any c
 | 47 | Received-files inventory | P | Challenge pack recorded with its contents (CHALLENGE_LOG). No video files |
 | 48 | Resume procedure | A | Applied: decide, apply in an isolated project, test, document |
 | 49 | “One idea is enough” | A | Profile chosen (PWA), reversible choices logged (ARCHITECTURE), no copied identity, only blocking questions asked (none were needed) |
-| 50 | Executable pipeline A→Z | A | 01–06 followed. 05: no publication (not authorised), runnable package delivered instead |
+| 50 | Executable pipeline A→Z | A | 01–06 followed. 05: publication after authorisation; exact SHA, CI and the served content (HTTPS, resources) verified |
 | 51 | Anti-generic editorial control | A | No nested cards, no arbitrary numbering, uppercase labels only for form groups and table headers, cards only for real records, every component's purpose stated |
 | 52 | Cosy Corner recipe | N/A | Different product. Its test method (search/zero-result/reset, 4 widths, no JS errors) inspired the e2e suite |
 | 53 | VEKAID state 26/11 | N/A | VEKAID-specific |
