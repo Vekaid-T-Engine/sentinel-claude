@@ -8,17 +8,17 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const EVIDENCE = path.join(ROOT, 'evidence');
 
-async function startServer() {
+async function startServer(serverOptions = {}) {
   // eslint-disable-next-line no-unsanitized/method -- constant path to the repo's own server module
   const { createServer } = await import(path.join(ROOT, 'scripts', 'serve.mjs'));
-  const server = createServer();
+  const server = createServer(serverOptions);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
   return { server, url: `http://127.0.0.1:${port}/` };
 }
 
-async function setup({ lang = 'en', ack = true, viewport = { width: 390, height: 844 }, ...ctxOpts } = {}) {
-  const { server, url } = await startServer();
+async function setup({ lang = 'en', ack = true, viewport = { width: 390, height: 844 }, serverOptions, ...ctxOpts } = {}) {
+  const { server, url } = await startServer(serverOptions);
   const browser = await playwright[ENGINE].launch();
   const context = await browser.newContext({ viewport, acceptDownloads: true, ...ctxOpts });
   const page = await context.newPage();

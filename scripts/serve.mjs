@@ -23,11 +23,13 @@ const HEADERS = {
   'Cross-Origin-Resource-Policy': 'same-origin',
 };
 
-export function createServer() {
+// { githubPagesLike: true } (tests only) mimics GitHub Pages: no CSP / anti-framing headers at all.
+export function createServer({ githubPagesLike = false } = {}) {
+  const headers = githubPagesLike ? {} : HEADERS;
   return http.createServer(async (req, res) => {
     try {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
-        res.writeHead(405, { Allow: 'GET, HEAD', ...HEADERS }).end();
+        res.writeHead(405, { Allow: 'GET, HEAD', ...headers }).end();
         return;
       }
       const url = new URL(req.url, 'http://localhost');
@@ -35,19 +37,19 @@ export function createServer() {
       try {
         rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
       } catch {
-        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Bad request');
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...headers }).end('Bad request');
         return;
       }
       rel = normalize(rel);
       const top = rel.split(sep)[0];
       const file = join(ROOT, rel);
       if (!PUBLIC.includes(top) || !file.startsWith(ROOT + sep) || rel.includes('\0')) {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Not found');
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...headers }).end('Not found');
         return;
       }
       const st = await stat(file).catch(() => null);
       if (!st || !st.isFile()) {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Not found');
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...headers }).end('Not found');
         return;
       }
       let body = await readFile(file);
@@ -58,10 +60,10 @@ export function createServer() {
         body = gzipSync(body);
         extra['Content-Encoding'] = 'gzip';
       }
-      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache, ...extra, ...HEADERS });
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache, ...extra, ...headers });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch {
-      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Server error');
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', ...headers }).end('Server error');
     }
   });
 }

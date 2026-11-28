@@ -147,16 +147,10 @@ test('[R8] a save in another tab never wipes text being typed; it is applied on 
 });
 
 test('[R9] refuses to render inside a frame even when the host sends no anti-framing headers (GitHub Pages)', async () => {
-  const { page, close, url } = await setup();
+  const { page, close, url } = await setup({ serverOptions: { githubPagesLike: true } });
   try {
-    // Reproduce GitHub Pages: strip CSP/X-Frame-Options headers from responses.
-    await page.route('**/*', async (route) => {
-      const res = await route.fetch();
-      const headers = { ...res.headers() };
-      delete headers['content-security-policy'];
-      delete headers['x-frame-options'];
-      await route.fulfill({ response: res, headers });
-    });
+    const res = await page.request.get(url);
+    assert.equal(res.headers()['x-frame-options'], undefined, 'server mimics GitHub Pages');
     await page.goto('about:blank'); // attacker page with no CSP of its own
     await page.setContent(`<iframe id="f" src="${url}" width="400" height="600"></iframe>`);
     const frame = page.frameLocator('#f');
