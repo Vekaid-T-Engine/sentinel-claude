@@ -120,3 +120,28 @@ test('[R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL', a
     assert.equal((await page.request.get(`${url}js/%E0`)).status(), 400);
   } finally { await close(); }
 });
+
+test('[R8] a save in another tab never wipes text being typed; it is applied on blur', async () => {
+  const { page: a, context, close, url } = await setup();
+  try {
+    await a.getByRole('button', { name: 'Explore with sample data' }).click();
+    await a.getByText(/Sample data is loaded/).waitFor();
+    await a.goto(`${url}#/assets`);
+    const b = await context.newPage();
+    await b.goto(`${url}#/assets`);
+    await b.waitForSelector('#page-title');
+    const search = a.getByLabel('Search');
+    await search.click();
+    await a.keyboard.type('lap');
+    await b.evaluate(async () => (await import('/js/store.js')).save('assets', { name: 'Remote asset' }));
+    await a.waitForTimeout(300);
+    await a.keyboard.type('top');
+    assert.equal(await search.inputValue(), 'laptop');
+    assert.deepEqual(await a.evaluate(() => [document.activeElement.selectionStart, document.activeElement.value.length]), [6, 6]);
+    await a.getByText('1 shown of 4').waitFor(); // remote change not applied yet
+    await a.keyboard.press('Tab'); // blur → pending change applied, filter kept
+    await a.getByText('1 shown of 5').waitFor();
+    await a.getByLabel('Search').fill('');
+    await a.getByRole('heading', { name: 'Remote asset' }).waitFor();
+  } finally { await close(); }
+});

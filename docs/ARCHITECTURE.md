@@ -1,4 +1,4 @@
-# Architecture — SENTINEL 1.0.0
+# Architecture — SENTINEL 1.0.1
 
 ## Decisions (reversible unless noted)
 
@@ -25,7 +25,7 @@ backup.js (pure) ◄── ui/data.js        i18n.js / dom.js used everywhere
 ```
 
 - **Pure core** (`model.js`, `backup.js`, `integrity.js`, `i18n.js`, `sample.js`) runs unchanged in Node, so it is covered by unit tests.
-- **store.js** holds an in-memory mirror. It applies the same operation list to IndexedDB (one transaction) and to the mirror, then notifies listeners, and the view re-renders. Focus and scroll are restored using stable `data-key` attributes.
+- **store.js** holds an in-memory mirror. Each mutation goes through `db.mutate(plan)`, which in **one readwrite transaction** reads the current records, runs the pure plan (validation, cascade) and writes the result. A plan that throws aborts everything. The mirror is replaced by the committed data, other tabs are told via BroadcastChannel, and the view re-renders. Focus and scroll are restored using stable `data-key` attributes.
 
 ## Data model (schema version 1)
 
@@ -40,4 +40,4 @@ Score and level are **derived**, never stored. Backups: `{ app: "sentinel", sche
 
 ## Performance budget (measured, see EVIDENCE)
 
-Raw JS ≤ 120 kB, CSS ≤ 40 kB, HTML ≤ 16 kB, icons ≤ 120 kB, all enforced by the Quality Gate. `modulepreload` keeps the module graph flat. About 61 KiB is transferred with gzip.
+Raw JS ≤ 125 kB (raised from 120 kB in 1.0.1, decision D7), CSS ≤ 40 kB, HTML ≤ 16 kB, icons ≤ 120 kB, all enforced by the Quality Gate. `modulepreload` keeps the module graph flat. About 61 KiB is transferred with gzip.

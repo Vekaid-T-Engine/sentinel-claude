@@ -129,7 +129,9 @@ test('remediation task can be marked done and dashboard counts update', async ()
     await page.getByText(/Sample data is loaded \(15 records\)/).waitFor();
     const open = Number(await page.locator('.kpi', { hasText: 'Open tasks' }).locator('.kpi-value').textContent());
     await page.goto(`${url}#/tasks`);
-    await page.getByRole('button', { name: /^Mark “Turn on full-disk encryption” as done$/ }).click();
+    const done = page.getByRole('button', { name: /^Mark “Turn on full-disk encryption” as done$/ });
+    await done.click();
+    await done.waitFor({ state: 'detached' }); // written and re-rendered
     await page.goto(`${url}#/`);
     const after = Number(await page.locator('.kpi', { hasText: 'Open tasks' }).locator('.kpi-value').textContent());
     assert.equal(after, open - 1);

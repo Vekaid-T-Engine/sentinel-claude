@@ -16,7 +16,7 @@ Source: `VEKAID_Workflow_Universel_V6.pdf` (54 pages), read in full before any c
 | 10 | Work ticket | A | Each feature was built and tested as a ticket (context, expected result, constraints, criteria, tests, proof) — see test names and CHALLENGE_LOG |
 | 11 | Studio / Release & Discover | P | Build → Test → Secure → Deploy → Prove applied. Discover (SEO) N/A: private tool, kept `noindex` (ch. 55/59) |
 | 12 | Security & quality | A | HTTPS-ready static app, no API keys, no `eval`, no `_blank` links, `no-referrer`, versioned SW, **strict** CSP (no inline), no pentest claimed |
-| 13 | Quality Gate | A | `scripts/quality-gate.mjs`: 26 checks covering every item listed (PWA files, manifest, secrets, eval, CSP, noopener, versioning, SW references, size budgets) and more. 26/26 |
+| 13 | Quality Gate | A | `scripts/quality-gate.mjs`: 27 checks covering every item listed (PWA files, manifest, secrets, eval, CSP, noopener, versioning, SW references, size budgets) plus JS syntax, i18n keys and dependencies. 27/27 |
 | 14 | GitHub workflow & deploy | P | Version bump points kept consistent (checked by the gate), local git commits. Push/Pages **not done**: no publication authorisation (brief) |
 | 15 | Clean-up rule | A | Replaced rather than stacked: report view/Markdown merged into one model, dead keys/functions removed, one keyframe per purpose |
 | 16 | Video analysis workflow | N/A | No video supplied for this challenge |
@@ -61,7 +61,7 @@ Source: `VEKAID_Workflow_Universel_V6.pdf` (54 pages), read in full before any c
 | 55 | SEO: 20 checks | P | Pre-production gate applied: `noindex` kept, no invented domain, canonical or sitemap. Title, meta description, single H1 and heading hierarchy done. 13–16 measured (Lighthouse). Search Console N/A |
 | 56 | Navigation by journey | A | Tab bar (5 destinations) on mobile, sidebar on desktop, hub (Overview distributing to tools), stack (dialogs with exact return). Escape, focus and filters preserved; deep links |
 | 57 | UX psychology without manipulation | A | Similarity, common region, recognition over recall, safe defaults (Cancel focused, medium criticality), loss aversion handled via confirmations/backup rather than fear; no fake counters or urgency |
-| 58 | Cosy Corner V6 & VEKAID PR16 | P | Lesson applied: a budget was **not relaxed** to pass. JS was reduced from 123.4 kB to 119.8 kB by removing duplication and dead code |
+| 58 | Cosy Corner V6 & VEKAID PR16 | P | 1.0.0: budget **not relaxed**. JS reduced from 123.4 to 119.8 kB by removing duplication and dead code. 1.0.1: budget **raised to 125 kB** for the data-integrity fix (priority ch. 44), recorded as decision D7 rather than hidden |
 | 59 | Universal delivery contract | A | Structural checks, captures, priority-task tests, data state, lab performance measured and labelled lab (not field) |
 | 60 | AI Native Engineering | A | Objective, constraints, criteria and proofs defined before delegating the review |
 | 61 | Agent selection | P | Single general-purpose review agent with real access. ECHO +12 registry **not available** in this environment (B), so no agent is claimed as active |

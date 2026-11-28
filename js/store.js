@@ -29,8 +29,22 @@ export async function refresh() {
   emit();
 }
 
+// A change from another tab is applied when the user is not typing or editing, so a re-render
+// never wipes text being typed (search box) or an open form; it is applied on the next blur.
+let remotePending = false;
+const busy = () => typeof document !== 'undefined'
+  && (document.activeElement?.matches('input:not([type=radio]):not([type=checkbox]):not([type=file]), textarea') || Boolean(document.querySelector('dialog[open]')));
+function applyRemote() {
+  if (!remotePending || busy()) return;
+  remotePending = false;
+  refresh();
+}
+
 export async function init() {
-  if (channel) channel.onmessage = () => refresh();
+  if (channel) {
+    channel.onmessage = () => { remotePending = true; applyRemote(); };
+    document.addEventListener('focusout', () => setTimeout(applyRemote, 0));
+  }
   await refresh();
 }
 

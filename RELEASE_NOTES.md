@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.0.1 — 2026-11-28 (fixes from the independent review)
+
+- **Data integrity with several tabs open**: every change now reads, validates and writes in one IndexedDB transaction, and open tabs refresh automatically. Previously a stale tab could erase another tab's new record (removing sample data) or link a task to a deleted risk.
+- Status filter only accepts known values from the URL. Matrix and “risks without a task” links reset it. New `#/risks?untreated=1` view.
+- Keyboard focus stays on the record after “Mark done”.
+- Backup/report file names use the local date.
+- Markdown export escapes HTML and Markdown syntax.
+- The service worker installs fresh files (no HTTP-cache mix). The IndexedDB code aborts the transaction on any write error and reconnects after a version change.
+- Dev server returns 400 on malformed URLs. The Quality Gate also checks JS syntax (27 checks).
+- Changes from other tabs are applied once you stop typing, so text in the search box or an open form is never lost.
+- The JS size budget moved from 120 to 125 kB for these fixes (documented decision D7).
+
 ## 1.0.0 — 2026-11-28 (first release, not deployed)
 
 ### Features

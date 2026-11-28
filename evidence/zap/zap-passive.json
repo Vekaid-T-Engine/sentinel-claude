@@ -1,12 +1,12 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.16.1",
-	"@generated": "Sat, 28 Nov 2026 13:46:49",
+	"@generated": "Sat, 28 Nov 2026 18:18:05",
 	"site":[ 
 		{
-			"@name": "http://127.0.0.1:4181",
+			"@name": "http://127.0.0.1:4180",
 			"@host": "127.0.0.1",
-			"@port": "4181",
+			"@port": "4180",
 			"@ssl": "false",
 			"alerts": [ 
 				{
@@ -21,7 +21,7 @@
 					"instances":[ 
 						{
 							"id": "1",
-							"uri": "http://127.0.0.1:4181/",
+							"uri": "http://127.0.0.1:4180/",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -49,7 +49,7 @@
 					"instances":[ 
 						{
 							"id": "4",
-							"uri": "http://127.0.0.1:4181/js/dom.js",
+							"uri": "http://127.0.0.1:4180/js/dom.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -57,8 +57,8 @@
 							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// SENTINEL \u2014 safe DOM builder. User data is ONLY ever inserted as text nodes / attribute values.\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "6",
-							"uri": "http://127.0.0.1:4181/js/i18n.js",
+							"id": "7",
+							"uri": "http://127.0.0.1:4180/js/i18n.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -66,8 +66,8 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Plural forms: \"singular|plural\" chosen from params.n (French: 0 and 1 are singular).\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "9",
-							"uri": "http://127.0.0.1:4181/js/integrity.js",
+							"id": "8",
+							"uri": "http://127.0.0.1:4180/js/integrity.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -75,8 +75,8 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"//  - deleting an asset unlinks it from risks and incidents;\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "5",
-							"uri": "http://127.0.0.1:4181/js/model.js",
+							"id": "9",
+							"uri": "http://127.0.0.1:4180/js/model.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -84,8 +84,8 @@
 							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"// Each validator builds a NEW object from an explicit allow-list of fields (no mass assignment).\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "8",
-							"uri": "http://127.0.0.1:4181/js/sample.js",
+							"id": "5",
+							"uri": "http://127.0.0.1:4180/js/sample.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -93,17 +93,17 @@
 							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// never presented as real findings. Loaded only when the user asks.\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "7",
-							"uri": "http://127.0.0.1:4181/js/store.js",
+							"id": "6",
+							"uri": "http://127.0.0.1:4180/js/store.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "user",
-							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// Remove sample records in dependency order on a working copy so cascades include user records linked to them.\", see evidence field for the suspicious comment/snippet."
+							"evidence": "db",
+							"otherinfo": "The following pattern was used: \\bDB\\b and was detected in likely comment: \"// (db.mutate), so a stale tab can neither erase another tab's records nor create dangling links.\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "11",
-							"uri": "http://127.0.0.1:4181/js/ui/forms.js",
+							"id": "10",
+							"uri": "http://127.0.0.1:4180/js/ui/forms.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -111,8 +111,8 @@
 							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected in likely comment: \"// Validate a field once the user leaves it \u2014 not while typing.\", see evidence field for the suspicious comment/snippet."
 						},
 						{
-							"id": "10",
-							"uri": "http://127.0.0.1:4181/js/ui/views.js",
+							"id": "11",
+							"uri": "http://127.0.0.1:4180/js/ui/views.js",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -140,7 +140,7 @@
 					"instances":[ 
 						{
 							"id": "2",
-							"uri": "http://127.0.0.1:4181/",
+							"uri": "http://127.0.0.1:4180/",
 							"method": "GET",
 							"param": "",
 							"attack": "",

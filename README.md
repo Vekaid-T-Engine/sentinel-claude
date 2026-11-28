@@ -50,7 +50,7 @@ To deploy, publish `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/` 
 
 ```bash
 npm ci                         # dev tools only: axe-core, eslint + security plugins (local, no global install)
-npm run gate                   # static Quality Gate (26 checks)
+npm run gate                   # static Quality Gate (27 checks)
 npm test                       # unit tests (node:test)
 npm run test:e2e               # end-to-end tests in Chromium (Playwright must be available)
 npx eslint .                   # static analysis incl. eslint-plugin-security and no-unsanitized
