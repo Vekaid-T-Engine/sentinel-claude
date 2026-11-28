@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.2 — 2026-11-28 (deployment preparation)
+
+- Mobile validation by device emulation (iPhone SE, iPhone 13, Pixel 7, iPad Mini). It found, and this release fixes, touch targets below 44 px (language button 36 px; matrix cells 36 px wide at 320 px) and indicator labels truncated at 320 px.
+- E2E suite can run on Chromium or WebKit (`BROWSER=webkit`). The CI runs both and deploys to GitHub Pages only when the gate and both suites are green.
+- `scripts/verify-deployment.cjs` checks a public URL: files, HTTPS redirect, CSP, service worker, offline reload, CRUD, no third-party requests.
+
 ## 1.0.1 — 2026-11-28 (fixes from the independent review)
 
 - **Data integrity with several tabs open**: every change now reads, validates and writes in one IndexedDB transaction, and open tabs refresh automatically. Previously a stale tab could erase another tab's new record (removing sample data) or link a task to a deleted risk.

@@ -1,5 +1,8 @@
 // Shared helpers for end-to-end tests: isolated local server on a random port + fresh browser context.
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+
+// BROWSER=webkit|firefox runs the same suite on another engine (default: chromium).
+const ENGINE = ['chromium', 'webkit', 'firefox'].includes(process.env.BROWSER) ? process.env.BROWSER : 'chromium';
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -16,7 +19,7 @@ async function startServer() {
 
 async function setup({ lang = 'en', ack = true, viewport = { width: 390, height: 844 }, ...ctxOpts } = {}) {
   const { server, url } = await startServer();
-  const browser = await chromium.launch();
+  const browser = await playwright[ENGINE].launch();
   const context = await browser.newContext({ viewport, acceptDownloads: true, ...ctxOpts });
   const page = await context.newPage();
   const errors = [];
@@ -74,4 +77,4 @@ async function fillRisk(page, { title, l, i, assets = [] }) {
   await page.locator('#form-dialog').waitFor({ state: 'hidden' });
 }
 
-module.exports = { setup, dbDump, fillAsset, fillRisk, pickScale, EVIDENCE, ROOT };
+module.exports = { ENGINE, setup, dbDump, fillAsset, fillRisk, pickScale, EVIDENCE, ROOT };

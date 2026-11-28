@@ -2,11 +2,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { setup, dbDump, EVIDENCE } = require('./helpers.cjs');
+const { setup, dbDump, EVIDENCE, ENGINE } = require('./helpers.cjs');
 
 const WIDTHS = [320, 390, 430, 768, 1440];
 const ROUTES = ['', 'assets', 'risks', 'incidents', 'tasks', 'report', 'data'];
-const SHOTS = path.join(EVIDENCE, 'screenshots');
+const SHOTS = path.join(EVIDENCE, ENGINE === 'chromium' ? 'screenshots' : `screenshots-${ENGINE}`);
 
 async function overflow(page) {
   return page.evaluate(() => {
@@ -180,8 +180,10 @@ test('printable report: print stylesheet hides app chrome; PDF and Markdown gene
       assert.equal(await page.locator(sel).evaluate((el) => getComputedStyle(el).display), 'none', sel);
     }
     assert.equal(await page.locator('.data-table').first().evaluate((el) => getComputedStyle(el).display), 'table');
-    await page.pdf({ path: path.join(EVIDENCE, 'report-sample.pdf'), format: 'A4', printBackground: true });
-    assert.ok(fs.statSync(path.join(EVIDENCE, 'report-sample.pdf')).size > 10000);
+    if (ENGINE === 'chromium') { // page.pdf() exists only in Chromium
+      await page.pdf({ path: path.join(EVIDENCE, 'report-sample.pdf'), format: 'A4', printBackground: true });
+      assert.ok(fs.statSync(path.join(EVIDENCE, 'report-sample.pdf')).size > 10000);
+    }
     await page.emulateMedia({ media: 'screen' });
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download (Markdown)' }).click()]);
     const md = path.join(EVIDENCE, 'report-sample.md');

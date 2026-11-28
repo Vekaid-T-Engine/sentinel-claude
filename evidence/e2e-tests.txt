@@ -1,146 +1,170 @@
 
-> sentinel@1.0.1 test:e2e
+> sentinel@1.0.2 test:e2e
 > node --test --test-concurrency=1 tests/e2e/*.test.cjs
 
 TAP version 13
 # Subtest: axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
 ok 1 - axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
   ---
-  duration_ms: 11353.028894
+  duration_ms: 11212.464525
   type: 'test'
   ...
 # Subtest: keyboard: skip link, focus on navigation, dialog focus trap and return
 ok 2 - keyboard: skip link, focus on navigation, dialog focus trap and return
   ---
-  duration_ms: 630.399272
+  duration_ms: 537.802812
   type: 'test'
   ...
 # Subtest: French / English switching updates content, lang attribute and persists
 ok 3 - French / English switching updates content, lang attribute and persists
   ---
-  duration_ms: 1003.556388
+  duration_ms: 929.934672
   type: 'test'
   ...
 # Subtest: reduced motion disables animations and transitions
 ok 4 - reduced motion disables animations and transitions
   ---
-  duration_ms: 627.839993
+  duration_ms: 589.582493
   type: 'test'
   ...
 # Subtest: CRUD persists across reload, with confirmation on delete
 ok 5 - CRUD persists across reload, with confirmation on delete
   ---
-  duration_ms: 2628.838831
+  duration_ms: 2517.770064
   type: 'test'
   ...
 # Subtest: invalid input is rejected inline and nothing is stored
 ok 6 - invalid input is rejected inline and nothing is stored
   ---
-  duration_ms: 1084.295545
+  duration_ms: 982.197328
   type: 'test'
   ...
 # Subtest: malicious text is rendered inert everywhere
 ok 7 - malicious text is rendered inert everywhere
   ---
-  duration_ms: 1400.165893
+  duration_ms: 1348.279252
   type: 'test'
   ...
 # Subtest: risk score boundaries shown in the form and on cards
 ok 8 - risk score boundaries shown in the form and on cards
   ---
-  duration_ms: 3153.44595
+  duration_ms: 3114.381652
   type: 'test'
   ...
 # Subtest: remediation task can be marked done and dashboard counts update
 ok 9 - remediation task can be marked done and dashboard counts update
   ---
-  duration_ms: 1003.50396
+  duration_ms: 1025.771799
   type: 'test'
   ...
 # Subtest: linked records stay consistent through edits and deletions
 ok 10 - linked records stay consistent through edits and deletions
   ---
-  duration_ms: 3739.990283
+  duration_ms: 3668.81236
   type: 'test'
   ...
 # Subtest: backup round-trip and invalid backups leave data unchanged
 ok 11 - backup round-trip and invalid backups leave data unchanged
   ---
-  duration_ms: 5727.607351
+  duration_ms: 5742.515399
+  type: 'test'
+  ...
+# Subtest: iPhone SE (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 12 - iPhone SE (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5659.403948
+  type: 'test'
+  ...
+# Subtest: iPhone 13 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 13 - iPhone 13 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5787.558266
+  type: 'test'
+  ...
+# Subtest: Pixel 7 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 14 - Pixel 7 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5676.675663
+  type: 'test'
+  ...
+# Subtest: iPad Mini (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 15 - iPad Mini (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5680.960744
   type: 'test'
   ...
 # Subtest: no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
-ok 12 - no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
+ok 16 - no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
   ---
-  duration_ms: 38272.70736
+  duration_ms: 38388.016284
   type: 'test'
   ...
 # Subtest: dark theme and French screenshots (evidence)
-ok 13 - dark theme and French screenshots (evidence)
+ok 17 - dark theme and French screenshots (evidence)
   ---
-  duration_ms: 6132.576234
+  duration_ms: 6185.673867
   type: 'test'
   ...
 # Subtest: manifest and icons are valid and served
-ok 14 - manifest and icons are valid and served
+ok 18 - manifest and icons are valid and served
   ---
-  duration_ms: 323.274345
+  duration_ms: 347.632781
   type: 'test'
   ...
 # Subtest: works offline after first successful load (service worker), data intact
-ok 15 - works offline after first successful load (service worker), data intact
+ok 19 - works offline after first successful load (service worker), data intact
   ---
-  duration_ms: 2192.1548
+  duration_ms: 2184.138474
   type: 'test'
   ...
 # Subtest: security headers served by the local server; no third-party requests
-ok 16 - security headers served by the local server; no third-party requests
+ok 20 - security headers served by the local server; no third-party requests
   ---
-  duration_ms: 681.033676
+  duration_ms: 661.841988
   type: 'test'
   ...
 # Subtest: printable report: print stylesheet hides app chrome; PDF and Markdown generated
-ok 17 - printable report: print stylesheet hides app chrome; PDF and Markdown generated
+ok 21 - printable report: print stylesheet hides app chrome; PDF and Markdown generated
   ---
-  duration_ms: 1589.527201
+  duration_ms: 1634.08145
   type: 'test'
   ...
 # Subtest: [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
-ok 18 - [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
+ok 22 - [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
   ---
-  duration_ms: 31224.578415
+  duration_ms: 31366.032014
   type: 'test'
   ...
 # Subtest: [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
-ok 19 - [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
+ok 23 - [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
   ---
-  duration_ms: 804.216747
+  duration_ms: 780.20402
   type: 'test'
   ...
 # Subtest: [R4] "Mark done" keeps keyboard focus on the same record
-ok 20 - [R4] "Mark done" keeps keyboard focus on the same record
+ok 24 - [R4] "Mark done" keeps keyboard focus on the same record
   ---
-  duration_ms: 644.894034
+  duration_ms: 660.449189
   type: 'test'
   ...
 # Subtest: [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
-ok 21 - [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
+ok 25 - [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
   ---
-  duration_ms: 310.570621
+  duration_ms: 327.988155
   type: 'test'
   ...
 # Subtest: [R8] a save in another tab never wipes text being typed; it is applied on blur
-ok 22 - [R8] a save in another tab never wipes text being typed; it is applied on blur
+ok 26 - [R8] a save in another tab never wipes text being typed; it is applied on blur
   ---
-  duration_ms: 1294.80189
+  duration_ms: 1377.766865
   type: 'test'
   ...
-1..22
-# tests 22
+1..26
+# tests 26
 # suites 0
-# pass 22
+# pass 26
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 117007.089637
+# duration_ms 139693.151048

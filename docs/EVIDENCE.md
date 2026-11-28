@@ -7,11 +7,12 @@ All results below were **measured in this environment** (Linux cloud container, 
 | Stage | Status |
 |---|---|
 | Implemented | ✅ every feature in the brief |
-| Tested automatically | ✅ 27/27 gate · 37/37 unit · 22/22 e2e (Chromium) |
+| Tested automatically | ✅ 27/27 gate · 37/37 unit · 26/26 e2e (Chromium, including 4 emulated mobile profiles) |
 | Independent review | ✅ done in two passes: 7 confirmed findings (2 high), all fixed. Re-verification confirmed the fixes and found 1 new low defect (R8), also fixed with a test |
 | Merged | Local git `main` only (no remote) |
 | Deployed | ❌ not authorised, so none |
-| Physical device / WebKit | ❌ not verified |
+| Mobile | Device **emulation** only (viewport, DPR, touch, UA): iPhone SE, iPhone 13, Pixel 7, iPad Mini, all passing (`tests/e2e/mobile.test.cjs`, `evidence/screenshots-mobile-chromium/`). No physical device |
+| WebKit | WebKit download is blocked by this environment's network policy, so it runs in GitHub Actions CI (see the deployment section once published) |
 
 ## Acceptance criteria → proof
 
