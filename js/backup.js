@@ -3,7 +3,7 @@
 
 import {
   SCHEMA_VERSION, COLLECTIONS, LIMITS, RECORD_KEYS, META_KEYS,
-  validators, isUuid, isIsoTimestamp,
+  validators, isUuid, isIsoTimestamp, todayIso,
 } from './model.js';
 
 export const BACKUP_APP = 'sentinel';
@@ -19,7 +19,7 @@ export function buildBackup(data, now = new Date()) {
 }
 
 export function backupFileName(now = new Date()) {
-  return `sentinel-backup-${now.toISOString().slice(0, 10)}.json`;
+  return `sentinel-backup-${todayIso(now)}.json`; // local calendar date
 }
 
 function pick(obj, keys) {

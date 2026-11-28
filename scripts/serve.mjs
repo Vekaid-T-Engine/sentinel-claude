@@ -31,7 +31,13 @@ export function createServer() {
         return;
       }
       const url = new URL(req.url, 'http://localhost');
-      let rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
+      let rel;
+      try {
+        rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...HEADERS }).end('Bad request');
+        return;
+      }
       rel = normalize(rel);
       const top = rel.split(sep)[0];
       const file = join(ROOT, rel);

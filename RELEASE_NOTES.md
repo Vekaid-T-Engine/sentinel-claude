@@ -1,0 +1,27 @@
+# Release notes
+
+## 1.0.0 — 2026-11-28 (first release, not deployed)
+
+### Features
+- Overview with derived counts, clickable 5×5 risk matrix, risk-level breakdown, remediation progress (shown as “—” with no tasks) and next steps computed from data.
+- CRUD for assets, risks (likelihood × impact 1–5, live score preview), incidents and remediation tasks (always linked to a risk). Search and status filters, plus an “overdue” filter.
+- Deletion confirmations that state their cascade (tasks deleted, links removed). Prompt before discarding unsaved form changes.
+- Printable report (print stylesheet, save as PDF) and Markdown export.
+- Versioned JSON backup and strict, all-or-nothing restore with explicit rejection reasons.
+- Optional sample data, labelled on every record, the dashboard and the report, removable in one step.
+- French/English (browser detection plus a switch), light/dark/system theme, offline after first load, installable (manifest + icons, maskable, Apple touch icon).
+
+### Security
+- Strict CSP without `unsafe-*`, text-only DOM rendering, credential-like text refused, bidi/control characters stripped, backup schema allow-list, zero runtime dependencies. See SECURITY.md.
+
+### Fixed during development (found by the tests)
+- `Element.append(null)` rendered the text “null” in list screens.
+- The restore success message disappeared after the re-render.
+- The skip link (`#main`) was routed as a page and showed “Page not found”.
+- Focus could leave modal dialogs after the last control.
+- Heading order (h1 → h3) on list cards.
+- Report tables broke mid-word at 320–390 px. They now stack on phones.
+- Plural agreement (“1 risques liés”).
+
+### Known limits
+- No sync and no encryption at rest (disclosed). Tested in Chromium only, with no physical-device or WebKit verification. Not deployed.

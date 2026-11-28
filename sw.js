@@ -1,13 +1,13 @@
 // SENTINEL service worker — versioned app-shell cache, offline-first, same-origin GET only.
 // Bump VERSION on every release: old caches are deleted on activation.
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CACHE = `sentinel-shell-${VERSION}`;
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/app.css?v=1.0.0',
-  './js/app.js?v=1.0.0',
+  './css/app.css?v=1.0.1',
+  './js/app.js?v=1.0.1',
   './js/dom.js',
   './js/i18n.js',
   './js/model.js',
@@ -29,7 +29,9 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' bypasses the HTTP cache so a new version never mixes old and new files.
+  const fresh = SHELL.map((u) => new Request(u, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(fresh)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

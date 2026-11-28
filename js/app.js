@@ -60,7 +60,10 @@ function render({ focus = false } = {}) {
     // Data change re-render: keep scroll position and focus on the same logical control.
     window.scrollTo(0, scrollY);
     if (!dialogOpen && activeKey) {
-      const again = document.querySelector(`[data-key="${CSS.escape(activeKey)}"]`);
+      // If the control disappeared (e.g. "Mark done"), fall back to the same record's Edit button, then the heading.
+      const id = activeKey.replace(/^[a-z]+-/, '');
+      const again = document.querySelector(`[data-key="${CSS.escape(activeKey)}"]`)
+        || document.querySelector(`[data-key="edit-${CSS.escape(id)}"]`) || h1;
       if (again) again.focus({ preventScroll: true });
     }
   }

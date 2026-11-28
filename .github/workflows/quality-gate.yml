@@ -1,0 +1,26 @@
+name: SENTINEL Quality Gate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run gate
+      - run: npm test
+      - run: npx eslint . --max-warnings 200
+      - run: npm audit --audit-level=low
+      - name: End-to-end (Chromium)
+        run: |
+          npm install --no-save playwright@1.53.0
+          npx playwright install --with-deps chromium
+          npm run test:e2e

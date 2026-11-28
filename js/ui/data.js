@@ -3,10 +3,11 @@ import { h, icon, nextId, append } from '../dom.js';
 import { t, formatDate, getLang } from '../i18n.js';
 import { buildBackup, backupFileName, parseBackup, MAX_BACKUP_BYTES } from '../backup.js';
 import * as store from '../store.js';
+import { loadAll } from '../db.js';
 import { readPrefs } from '../prefs.js';
 import { pageHeader, button, toast, confirmDialog, download } from './components.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 // Restore outcome survives the re-render triggered by the store update (shown once).
 let flash = null;
@@ -61,8 +62,9 @@ export function dataView(root, { onLang, onTheme }) {
       h('p', { text: t('data.backupBody') }),
       h('div', { class: 'row' }, button(t('data.export'), {
         iconName: 'download', cls: 'btn btn-primary',
-        onClick: () => {
-          download(backupFileName(), JSON.stringify(buildBackup(store.getState()), null, 2), 'application/json');
+        onClick: async () => {
+          // Export what is actually stored (another tab may have written since this screen was drawn).
+          download(backupFileName(), JSON.stringify(buildBackup(await loadAll()), null, 2), 'application/json');
           toast(t('data.exported'));
         },
       }))),

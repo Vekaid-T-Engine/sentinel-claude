@@ -1,5 +1,6 @@
 // SENTINEL — minimal IndexedDB adapter. All multi-store writes use ONE transaction (atomic).
 import { COLLECTIONS } from './model.js';
+import { applyOps } from './integrity.js';
 
 const DB_NAME = 'sentinel';
 const DB_VERSION = 1;
@@ -36,7 +37,7 @@ export function openDb() {
     };
     open.onsuccess = () => {
       const db = open.result;
-      db.onversionchange = () => db.close();
+      db.onversionchange = () => { db.close(); dbPromise = null; }; // reopen on next use
       resolve(db);
     };
     open.onerror = () => reject(open.error);
@@ -53,27 +54,65 @@ export async function loadAll() {
   return out;
 }
 
-// ops: [{ store, put?: record, del?: id }] applied atomically.
-export async function apply(ops) {
-  const db = await openDb();
-  const stores = [...new Set(ops.map((o) => o.store))];
-  const tx = db.transaction(stores, 'readwrite');
-  for (const o of ops) {
-    const s = tx.objectStore(o.store);
-    if (o.put) s.put(o.put);
-    else if (o.del) s.delete(o.del);
+function write(tx, ops) {
+  try {
+    for (const o of ops) {
+      const st = tx.objectStore(o.store);
+      if (o.put) st.put(o.put);
+      else if (o.del) st.delete(o.del);
+    }
+  } catch (e) {
+    tx.abort(); // nothing is committed
+    throw e;
   }
-  await done(tx);
+}
+
+// Read-validate-write in ONE readwrite transaction: plan(currentData) -> { ops, result }.
+// If plan throws, the transaction is aborted and the error is rethrown: nothing changes.
+export async function mutate(plan) {
+  const db = await openDb();
+  const tx = db.transaction(COLLECTIONS, 'readwrite');
+  const data = {};
+  let out = { ops: [] };
+  let failure = null;
+  let pending = COLLECTIONS.length;
+  for (const c of COLLECTIONS) {
+    const r = tx.objectStore(c).getAll();
+    r.onsuccess = () => {
+      data[c] = r.result;
+      pending -= 1;
+      if (pending) return;
+      try {
+        out = plan(data);
+        write(tx, out.ops);
+      } catch (e) {
+        failure = e;
+        try { tx.abort(); } catch { /* already aborted */ }
+      }
+    };
+  }
+  try {
+    await done(tx);
+  } catch (e) {
+    throw failure || e;
+  }
+  if (failure) throw failure;
+  return { data: applyOps(data, out.ops), result: out.result };
 }
 
 // Replace every collection in a single transaction: either all data is replaced or nothing changes.
 export async function replaceAll(data) {
   const db = await openDb();
   const tx = db.transaction(COLLECTIONS, 'readwrite');
-  for (const c of COLLECTIONS) {
-    const s = tx.objectStore(c);
-    s.clear();
-    for (const r of data[c] || []) s.put(r);
+  try {
+    for (const c of COLLECTIONS) {
+      const s = tx.objectStore(c);
+      s.clear();
+      for (const r of data[c] || []) s.put(r);
+    }
+  } catch (e) {
+    tx.abort();
+    throw e;
   }
   await done(tx);
 }

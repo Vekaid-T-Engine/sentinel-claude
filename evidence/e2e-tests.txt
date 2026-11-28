@@ -1,0 +1,116 @@
+
+> sentinel@1.0.0 test:e2e
+> node --test --test-concurrency=1 tests/e2e/*.test.cjs
+
+TAP version 13
+# Subtest: axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
+ok 1 - axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
+  ---
+  duration_ms: 11637.857372
+  type: 'test'
+  ...
+# Subtest: keyboard: skip link, focus on navigation, dialog focus trap and return
+ok 2 - keyboard: skip link, focus on navigation, dialog focus trap and return
+  ---
+  duration_ms: 538.250964
+  type: 'test'
+  ...
+# Subtest: French / English switching updates content, lang attribute and persists
+ok 3 - French / English switching updates content, lang attribute and persists
+  ---
+  duration_ms: 926.214876
+  type: 'test'
+  ...
+# Subtest: reduced motion disables animations and transitions
+ok 4 - reduced motion disables animations and transitions
+  ---
+  duration_ms: 600.728621
+  type: 'test'
+  ...
+# Subtest: CRUD persists across reload, with confirmation on delete
+ok 5 - CRUD persists across reload, with confirmation on delete
+  ---
+  duration_ms: 2532.998426
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected inline and nothing is stored
+ok 6 - invalid input is rejected inline and nothing is stored
+  ---
+  duration_ms: 1027.315677
+  type: 'test'
+  ...
+# Subtest: malicious text is rendered inert everywhere
+ok 7 - malicious text is rendered inert everywhere
+  ---
+  duration_ms: 1382.211091
+  type: 'test'
+  ...
+# Subtest: risk score boundaries shown in the form and on cards
+ok 8 - risk score boundaries shown in the form and on cards
+  ---
+  duration_ms: 3221.706739
+  type: 'test'
+  ...
+# Subtest: remediation task can be marked done and dashboard counts update
+ok 9 - remediation task can be marked done and dashboard counts update
+  ---
+  duration_ms: 997.734652
+  type: 'test'
+  ...
+# Subtest: linked records stay consistent through edits and deletions
+ok 10 - linked records stay consistent through edits and deletions
+  ---
+  duration_ms: 3666.960364
+  type: 'test'
+  ...
+# Subtest: backup round-trip and invalid backups leave data unchanged
+ok 11 - backup round-trip and invalid backups leave data unchanged
+  ---
+  duration_ms: 5732.492034
+  type: 'test'
+  ...
+# Subtest: no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
+ok 12 - no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
+  ---
+  duration_ms: 38447.679895
+  type: 'test'
+  ...
+# Subtest: dark theme and French screenshots (evidence)
+ok 13 - dark theme and French screenshots (evidence)
+  ---
+  duration_ms: 6231.912607
+  type: 'test'
+  ...
+# Subtest: manifest and icons are valid and served
+ok 14 - manifest and icons are valid and served
+  ---
+  duration_ms: 306.451472
+  type: 'test'
+  ...
+# Subtest: works offline after first successful load (service worker), data intact
+ok 15 - works offline after first successful load (service worker), data intact
+  ---
+  duration_ms: 2286.996828
+  type: 'test'
+  ...
+# Subtest: security headers served by the local server; no third-party requests
+ok 16 - security headers served by the local server; no third-party requests
+  ---
+  duration_ms: 678.077099
+  type: 'test'
+  ...
+# Subtest: printable report: print stylesheet hides app chrome; PDF and Markdown generated
+ok 17 - printable report: print stylesheet hides app chrome; PDF and Markdown generated
+  ---
+  duration_ms: 1583.340572
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82754.468751

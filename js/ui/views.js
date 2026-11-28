@@ -56,7 +56,7 @@ export function dashboard(root) {
 
   const next = [];
   if (sum.tasks.overdue) next.push(['#/tasks?status=overdue', t('dash.nextOverdue', { n: sum.tasks.overdue })]);
-  if (sum.risks.untreated) next.push(['#/risks', t('dash.untreated', { n: sum.risks.untreated })]);
+  if (sum.risks.untreated) next.push(['#/risks?untreated=1', t('dash.untreated', { n: sum.risks.untreated })]);
   if (sum.incidents.openHighOrCritical) next.push(['#/incidents', t('dash.nextSevere', { n: sum.incidents.openHighOrCritical })]);
 
   const grid = h('div', { class: 'dash-grid' });
@@ -152,7 +152,11 @@ async function removeSample() {
 function listScreen(root, cfg, params) {
   const all = store.getState()[cfg.collection];
   const f = filters[cfg.collection];
-  if (params.get('status') !== null) f.status = params.get('status');
+  // Only known values are accepted from the URL; any extra filter (matrix cell…) starts from "All".
+  const fromUrl = params.get('status');
+  if (fromUrl !== null) f.status = cfg.statusOptions.some(([v]) => v === fromUrl) ? fromUrl : '';
+  const extra = cfg.extraFilter ? cfg.extraFilter(params) : null;
+  if (extra) f.status = '';
   const addBtn = cfg.canAdd()
     ? button(t(`${cfg.collection}.add`), { iconName: 'plus', cls: 'btn btn-primary', onClick: () => openForm(cfg.collection) })
     : null;
@@ -175,7 +179,6 @@ function listScreen(root, cfg, params) {
   status.value = f.status;
   const count = h('p', { class: 'count num', 'aria-live': 'polite' });
   const list = h('ul', { class: 'cards' });
-  const extra = cfg.extraFilter ? cfg.extraFilter(params) : null;
 
   const refresh = () => {
     const shown = all
@@ -305,11 +308,15 @@ export function risks(root, params) {
     searchFields: ['title', 'description', 'owner'],
     statusOptions: opts('riskStatus', 'riskStatus'),
     statusMatch: (r, v) => r.status === v,
-    extraFilter: () => (heatFilter ? {
-      test: (r) => r.likelihood === l && r.impact === i && r.status !== 'closed',
-      chip: h('p', { class: 'chip-row' }, h('span', { class: 'chip', text: t('risks.filtered', { l, i }) }),
-        linkButton(t('list.clearFilters'), '#/risks', { cls: 'btn btn-small btn-ghost' })),
-    } : null),
+    extraFilter: () => {
+      const untreated = params.get('untreated') === '1';
+      if (!heatFilter && !untreated) return null;
+      return {
+        test: (r) => r.status !== 'closed' && (untreated ? !s.tasks.some((x) => x.riskId === r.id) : r.likelihood === l && r.impact === i),
+        chip: h('p', { class: 'chip-row' }, h('span', { class: 'chip', text: untreated ? t('risks.noTask') : t('risks.filtered', { l, i }) }),
+          linkButton(t('list.clearFilters'), '#/risks', { cls: 'btn btn-small btn-ghost' })),
+      };
+    },
     sort: (a, b) => riskScore(b.likelihood, b.impact) - riskScore(a.likelihood, a.impact) || b.updatedAt.localeCompare(a.updatedAt),
     card: (r) => {
       const tasks = s.tasks.filter((x) => x.riskId === r.id);
@@ -448,7 +455,7 @@ export function report(root) {
     intro: t('report.generated', { date: formatDate(now.toISOString()) }),
     actions: m.total ? [
       button(t('report.print'), { iconName: 'print', cls: 'btn btn-primary', onClick: () => window.print() }),
-      button(t('report.download'), { iconName: 'download', cls: 'btn btn-ghost', onClick: () => download(`sentinel-report-${now.toISOString().slice(0, 10)}.md`, reportMarkdown(m, now), 'text/markdown;charset=utf-8') }),
+      button(t('report.download'), { iconName: 'download', cls: 'btn btn-ghost', onClick: () => download(`sentinel-report-${todayIso(now)}.md`, reportMarkdown(m, now), 'text/markdown;charset=utf-8') }),
     ] : [],
   }));
   if (!m.total) {
@@ -470,8 +477,11 @@ export function report(root) {
 }
 
 // Markdown export: plain-text file; cells escaped so user text cannot break the table layout.
+// HTML is entity-encoded and Markdown syntax backslash-escaped, so a renderer shows the text as typed.
 export function mdCell(v) {
-  return String(v ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ').trim() || '—';
+  return String(v ?? '').replace(/[\r\n]+/g, ' ').trim()
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/[\\`*_[\]()#|!~]/g, '\\$&') || '—';
 }
 
 export function reportMarkdown(m, now) {

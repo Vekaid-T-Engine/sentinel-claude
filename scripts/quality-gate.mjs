@@ -20,6 +20,13 @@ for (const f of ['index.html', 'manifest.webmanifest', 'sw.js', 'icons/icon-192.
   check(`file present: ${f}`, existsSync(join(ROOT, f)));
 }
 
+// 1b. Every shipped JS file parses (catches broken edits before any browser test)
+import { execFileSync } from 'node:child_process';
+const syntaxErrors = SHIPPED.filter((f) => f.endsWith('.js')).filter((f) => {
+  try { execFileSync(process.execPath, ['--check', join(ROOT, f)], { stdio: 'pipe' }); return false; } catch { return true; }
+});
+check('all shipped JS files parse', syntaxErrors.length === 0, syntaxErrors.join(', '));
+
 // 2. Manifest JSON valid
 let manifest = null;
 try { manifest = JSON.parse(read('manifest.webmanifest')); } catch { /* reported below */ }
@@ -83,8 +90,9 @@ for (const m of html.matchAll(/data-i18n(?:-label)?="([^"]+)"/g)) used.add(m[1])
 const missing = [...used].filter((k) => !(k in DICT.en) || !(k in DICT.fr));
 check('every literal i18n key used exists in FR and EN', missing.length === 0, missing.join(', '));
 
-// 10. Size budgets (uncompressed bytes)
-const budget = { 'js total': [SHIPPED.filter((f) => f.endsWith('.js')), 120_000], 'css': [['css/app.css'], 40_000], 'index.html': [['index.html'], 16_000], 'icons': [walk('icons'), 120_000] };
+// 10. Size budgets (uncompressed bytes). JS raised 120 kB → 125 kB in 1.0.1 for the multi-tab
+//     data-integrity fix (see docs/CHALLENGE_LOG.md, decision D7); transfer measured at ~61 KiB gzip.
+const budget = { 'js total': [SHIPPED.filter((f) => f.endsWith('.js')), 125_000], 'css': [['css/app.css'], 40_000], 'index.html': [['index.html'], 16_000], 'icons': [walk('icons'), 120_000] };
 for (const [name, [files, max]] of Object.entries(budget)) {
   const size = files.reduce((s, f) => s + statSync(join(ROOT, f)).size, 0);
   check(`size budget ${name} ≤ ${max} B`, size <= max, `${size} B`);
