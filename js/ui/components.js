@@ -11,10 +11,8 @@ export function trapFocus(dlg) {
   dlg.dataset.trap = '1';
   dlg.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
-    // Radio groups are one tab stop (the checked radio, else the first of the group).
-    const tabbable = [...dlg.querySelectorAll(FOCUSABLE)].filter((el) => el.type !== 'radio'
-      || (el.form || dlg).querySelector(`input[name="${CSS.escape(el.name)}"]:checked`) === el
-      || (!el.form?.querySelector(`input[name="${CSS.escape(el.name)}"]:checked`) && dlg.querySelector(`input[name="${CSS.escape(el.name)}"]`) === el));
+    // First/last stops are always buttons (header close, footer actions); radios sit in between.
+    const tabbable = [...dlg.querySelectorAll(FOCUSABLE)].filter((el) => el.type !== 'radio');
     if (!tabbable.length) return;
     const first = tabbable[0];
     const last = tabbable[tabbable.length - 1];

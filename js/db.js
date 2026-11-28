@@ -77,16 +77,3 @@ export async function replaceAll(data) {
   }
   await done(tx);
 }
-
-export async function getMeta(key) {
-  const db = await openDb();
-  const row = await req(db.transaction('meta').objectStore('meta').get(key));
-  return row ? row.value : undefined;
-}
-
-export async function setMeta(key, value) {
-  const db = await openDb();
-  const tx = db.transaction('meta', 'readwrite');
-  tx.objectStore('meta').put({ key, value });
-  await done(tx);
-}
