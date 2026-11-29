@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.5 — 2026-11-29 (iPhone acceptance round 1, branch `ux/recette-iphone-1`)
+
+- Readability: secondary sentences and details ≥ 14 px; short labels ≥ 12 px (dock 12 px).
+- Cards: status-only badges, one details line and one links line, description on 2 lines, score beside the title, Edit/Delete as 44 px icon buttons on phones. Risk cards about 20 % shorter on iPhone 13.
+- New `tests/e2e/iphone-acceptance.test.cjs` (5 tests: readability, density, French completeness, touch targets + axe, CRUD persistence by touch). See `docs/ACCEPTANCE_IPHONE_1.md`.
+
 ## 1.0.4 — 2026-11-28 (public deployment)
 
 - **Published**: https://vekaid-t-engine.github.io/sentinel-claude/, deployed by CI from `main` only when the gate and the Chromium and WebKit suites are green (publishes the `gh-pages` branch).

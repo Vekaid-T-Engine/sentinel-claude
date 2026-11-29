@@ -33,12 +33,12 @@
   35:53  warning  Unsafe Regular Expression      security/detect-unsafe-regex
 
 /home/user/sentinel/js/i18n.js
-  589:15  warning  Generic Object Injection Sink        security/detect-object-injection
-  589:15  warning  Generic Object Injection Sink        security/detect-object-injection
-  589:37  warning  Generic Object Injection Sink        security/detect-object-injection
-  590:35  warning  Generic Object Injection Sink        security/detect-object-injection
-  590:35  warning  Generic Object Injection Sink        security/detect-object-injection
-  591:66  warning  Function Call Object Injection Sink  security/detect-object-injection
+  593:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  593:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  593:37  warning  Generic Object Injection Sink        security/detect-object-injection
+  594:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  594:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  595:66  warning  Function Call Object Injection Sink  security/detect-object-injection
 
 /home/user/sentinel/js/integrity.js
   12:19  warning  Generic Object Injection Sink  security/detect-object-injection
@@ -115,9 +115,9 @@
    18:29   warning  Generic Object Injection Sink               security/detect-object-injection
    25:34   warning  Function Call Object Injection Sink         security/detect-object-injection
   118:15   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
-  272:14   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
-  421:89   warning  Generic Object Injection Sink               security/detect-object-injection
-  474:100  warning  Generic Object Injection Sink               security/detect-object-injection
+  277:14   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+  419:89   warning  Generic Object Injection Sink               security/detect-object-injection
+  472:100  warning  Generic Object Injection Sink               security/detect-object-injection
 
 /home/user/sentinel/scripts/quality-gate.mjs
   11:21  warning  Found readFileSync from package "node:fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
@@ -131,9 +131,10 @@
   55:24  warning  Found readFile from package "node:fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
 /home/user/sentinel/scripts/verify-deployment.cjs
-   9:26  warning  Unsafe Regular Expression                                                   security/detect-unsafe-regex
-  19:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
-  95:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+   11:26  warning  Unsafe Regular Expression                                                   security/detect-unsafe-regex
+   21:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+   49:25  warning  Generic Object Injection Sink                                               security/detect-object-injection
+  114:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
 
 /home/user/sentinel/tests/e2e/a11y-i18n.test.cjs
    7:13  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
@@ -144,6 +145,12 @@
   22:25  warning  Generic Object Injection Sink                     security/detect-object-injection
   57:31  warning  Generic Object Injection Sink                     security/detect-object-injection
   74:40  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+
+/home/user/sentinel/tests/e2e/iphone-acceptance.test.cjs
+  11:13  warning  Found readFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  78:62  warning  Generic Object Injection Sink                                              security/detect-object-injection
+  78:77  warning  Generic Object Injection Sink                                              security/detect-object-injection
+  79:21  warning  Generic Object Injection Sink                                              security/detect-object-injection
 
 /home/user/sentinel/tests/e2e/links-backup.test.cjs
   107:29  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
@@ -174,5 +181,5 @@
 /home/user/sentinel/tests/unit/model.test.mjs
   127:22  warning  Unsafe Regular Expression  security/detect-unsafe-regex
 
-✖ 129 problems (0 errors, 129 warnings)
+✖ 134 problems (0 errors, 134 warnings)
 
