@@ -52,7 +52,12 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
   const errors = [];
   const external = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  let capturing = false; // WebKit: page.screenshot() injects a <style> our CSP blocks (tool artefact)
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (capturing && ENGINE === 'webkit' && /Refused to apply a stylesheet/.test(m.text())) return;
+    errors.push(m.text());
+  });
   page.on('request', (r) => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) external.push(r.url()); });
   await page.goto(base);
   await page.waitForSelector('#page-title');
@@ -97,7 +102,10 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
   await attacker.close();
   await page.goto(`${base}#/`);
   await page.waitForTimeout(4000);
+  capturing = true;
   await page.screenshot({ path: path.join(OUT, `public-url-390-${ENGINE}.png`), caret: 'initial' });
+  await page.waitForTimeout(100);
+  capturing = false;
   check('no JS errors', errors.filter((e) => !/INTERNET_DISCONNECTED/.test(e)).length === 0, errors.join(' | '));
   check('no third-party requests', external.length === 0, external.join(', '));
   await browser.close();
