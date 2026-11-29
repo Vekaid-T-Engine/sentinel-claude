@@ -6,223 +6,223 @@ TAP version 13
 # Subtest: backup round-trip preserves every record exactly
 ok 1 - backup round-trip preserves every record exactly
   ---
-  duration_ms: 4.98338
+  duration_ms: 3.392334
   type: 'test'
   ...
 # Subtest: sample data is valid, linked, and flagged
 ok 2 - sample data is valid, linked, and flagged
   ---
-  duration_ms: 0.406975
+  duration_ms: 0.328415
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidJson
 ok 3 - invalid backup rejected: invalidJson
   ---
-  duration_ms: 0.503987
+  duration_ms: 0.354125
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidShape
 ok 4 - invalid backup rejected: invalidShape
   ---
-  duration_ms: 0.113942
+  duration_ms: 0.093859
   type: 'test'
   ...
 # Subtest: invalid backup rejected: wrongApp
 ok 5 - invalid backup rejected: wrongApp
   ---
-  duration_ms: 0.102128
+  duration_ms: 0.202139
   type: 'test'
   ...
 # Subtest: invalid backup rejected: newerVersion
 ok 6 - invalid backup rejected: newerVersion
   ---
-  duration_ms: 0.134046
+  duration_ms: 0.134725
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidVersion
 ok 7 - invalid backup rejected: invalidVersion
   ---
-  duration_ms: 0.084222
+  duration_ms: 0.079229
   type: 'test'
   ...
 # Subtest: invalid backup rejected: unexpectedField
 ok 8 - invalid backup rejected: unexpectedField
   ---
-  duration_ms: 0.092677
+  duration_ms: 0.125434
   type: 'test'
   ...
 # Subtest: invalid backup rejected: unexpectedField(top)
 ok 9 - invalid backup rejected: unexpectedField(top)
   ---
-  duration_ms: 0.260401
+  duration_ms: 0.221082
   type: 'test'
   ...
 # Subtest: invalid backup rejected: unexpectedField(proto)
 ok 10 - invalid backup rejected: unexpectedField(proto)
   ---
-  duration_ms: 0.30474
+  duration_ms: 0.262484
   type: 'test'
   ...
 # Subtest: invalid backup rejected: duplicateId
 ok 11 - invalid backup rejected: duplicateId
   ---
-  duration_ms: 0.138196
+  duration_ms: 0.115685
   type: 'test'
   ...
 # Subtest: invalid backup rejected: brokenLink
 ok 12 - invalid backup rejected: brokenLink
   ---
-  duration_ms: 0.35964
+  duration_ms: 0.78554
   type: 'test'
   ...
 # Subtest: invalid backup rejected: brokenLink(asset)
 ok 13 - invalid backup rejected: brokenLink(asset)
   ---
-  duration_ms: 0.737097
+  duration_ms: 0.201081
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidRecord
 ok 14 - invalid backup rejected: invalidRecord
   ---
-  duration_ms: 0.229428
+  duration_ms: 0.128264
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidRecord(id)
 ok 15 - invalid backup rejected: invalidRecord(id)
   ---
-  duration_ms: 0.074992
+  duration_ms: 0.104387
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidRecord(secret)
 ok 16 - invalid backup rejected: invalidRecord(secret)
   ---
-  duration_ms: 0.08994
+  duration_ms: 0.096708
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidShape(missing)
 ok 17 - invalid backup rejected: invalidShape(missing)
   ---
-  duration_ms: 0.046873
+  duration_ms: 0.046957
   type: 'test'
   ...
 # Subtest: invalid backup rejected: invalidRecord(date)
 ok 18 - invalid backup rejected: invalidRecord(date)
   ---
-  duration_ms: 0.142208
+  duration_ms: 0.139391
   type: 'test'
   ...
 # Subtest: oversized backup rejected before parsing
 ok 19 - oversized backup rejected before parsing
   ---
-  duration_ms: 7.186194
+  duration_ms: 7.294097
   type: 'test'
   ...
 # Subtest: records are reconstructed (no foreign prototype or extra keys)
 ok 20 - records are reconstructed (no foreign prototype or extra keys)
   ---
-  duration_ms: 0.449183
+  duration_ms: 0.465856
   type: 'test'
   ...
 # Subtest: deleting a risk deletes its tasks and unlinks incidents
 ok 21 - deleting a risk deletes its tasks and unlinks incidents
   ---
-  duration_ms: 1.552428
+  duration_ms: 1.071712
   type: 'test'
   ...
 # Subtest: deleting an asset unlinks risks and incidents but keeps them
 ok 22 - deleting an asset unlinks risks and incidents but keeps them
   ---
-  duration_ms: 0.328776
+  duration_ms: 0.23912
   type: 'test'
   ...
 # Subtest: deleting every record of every kind never leaves dangling links
 ok 23 - deleting every record of every kind never leaves dangling links
   ---
-  duration_ms: 0.449358
+  duration_ms: 0.363786
   type: 'test'
   ...
 # Subtest: FR and EN dictionaries have identical keys and no empty values
 ok 24 - FR and EN dictionaries have identical keys and no empty values
   ---
-  duration_ms: 1.662962
+  duration_ms: 1.121231
   type: 'test'
   ...
 # Subtest: every enum value has a label in both languages
 ok 25 - every enum value has a label in both languages
   ---
-  duration_ms: 0.293137
+  duration_ms: 0.229743
   type: 'test'
   ...
 # Subtest: language detection and interpolation
 ok 26 - language detection and interpolation
   ---
-  duration_ms: 0.303456
+  duration_ms: 0.230254
   type: 'test'
   ...
 # Subtest: risk score = likelihood × impact for every valid pair
 ok 27 - risk score = likelihood × impact for every valid pair
   ---
-  duration_ms: 0.967926
+  duration_ms: 0.676261
   type: 'test'
   ...
 # Subtest: risk score rejects out-of-range and non-integer inputs
 ok 28 - risk score rejects out-of-range and non-integer inputs
   ---
-  duration_ms: 0.901153
+  duration_ms: 0.445394
   type: 'test'
   ...
 # Subtest: risk level band boundaries
 ok 29 - risk level band boundaries
   ---
-  duration_ms: 0.476081
+  duration_ms: 0.171455
   type: 'test'
   ...
 # Subtest: asset validation: required, length, enum, whitelist
 ok 30 - asset validation: required, length, enum, whitelist
   ---
-  duration_ms: 2.356908
+  duration_ms: 1.38945
   type: 'test'
   ...
 # Subtest: risk validation: scale 1..5 integers only
 ok 31 - risk validation: scale 1..5 integers only
   ---
-  duration_ms: 0.838289
+  duration_ms: 0.464763
   type: 'test'
   ...
 # Subtest: referential checks for links
 ok 32 - referential checks for links
   ---
-  duration_ms: 2.221908
+  duration_ms: 1.39835
   type: 'test'
   ...
 # Subtest: incident date validation
 ok 33 - incident date validation
   ---
-  duration_ms: 0.421444
+  duration_ms: 0.294422
   type: 'test'
   ...
 # Subtest: credential-like text is refused
 ok 34 - credential-like text is refused
   ---
-  duration_ms: 0.259277
+  duration_ms: 0.167384
   type: 'test'
   ...
 # Subtest: control characters are stripped, markup is kept as inert text
 ok 35 - control characters are stripped, markup is kept as inert text
   ---
-  duration_ms: 0.288268
+  duration_ms: 0.209138
   type: 'test'
   ...
 # Subtest: summary is derived from data and never fabricates progress
 ok 36 - summary is derived from data and never fabricates progress
   ---
-  duration_ms: 0.724617
+  duration_ms: 0.474467
   type: 'test'
   ...
 # Subtest: regexes flagged by eslint-plugin-security run in linear time on adversarial input
 ok 37 - regexes flagged by eslint-plugin-security run in linear time on adversarial input
   ---
-  duration_ms: 3.687495
+  duration_ms: 2.400429
   type: 'test'
   ...
 1..37
@@ -233,4 +233,4 @@ ok 37 - regexes flagged by eslint-plugin-security run in linear time on adversar
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 99.299287
+# duration_ms 79.362347

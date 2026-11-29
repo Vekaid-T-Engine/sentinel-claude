@@ -94,7 +94,18 @@ Residual (not fixed, minor): the counts shown in a delete confirmation are compu
 
 \*`noindex` on purpose.
 
-- CI results per engine: `evidence/ci/e2e-chromium-run46185498876.txt`, `evidence/ci/e2e-webkit-run46185498876.txt`. CI artifacts (screenshots per engine) are kept 30 days on GitHub.
+- CI results per engine (final run 46282114720, commit `a72024b`): `evidence/ci/e2e-chromium-run46282114720.txt` (27/27), `evidence/ci/e2e-webkit-run46282114720.txt` (26 + 1 skipped). CI artifacts (screenshots per engine) are kept 30 days on GitHub.
+
+## Closure verification (2026-11-29, run 46282114720)
+
+A `verify-public` job runs in GitHub Actions after every deployment, outside this environment's proxy, on Chromium and WebKit:
+
+| Engine | Result | HTTP → HTTPS |
+|---|---|---|
+| Chromium | **24/24 passed**, 0 failed | ✅ `301` → `https://vekaid-t-engine.github.io/sentinel-claude/` |
+| WebKit | **23/24 passed**, 0 failed, 1 skipped (offline + service worker, a Playwright WebKit/Linux limit; service worker registration itself passes) | ✅ `301` → HTTPS |
+
+Logs: `evidence/ci/verify-public-chromium-run46282114720.txt`, `evidence/ci/verify-public-webkit-run46282114720.txt`.
 
 ### Found by WebKit and by deployment, then fixed
 
@@ -107,7 +118,11 @@ Residual (not fixed, minor): the counts shown in a delete confirmation are compu
 | **Clickjacking possible on GitHub Pages** (no anti-framing header) | Frame guard + test R9 + public check |
 | Actions token cannot create the Pages site | Deployment through the `gh-pages` branch; the owner enabled Pages once |
 
-### Checklist for the owner's iPhone (not done by me)
+### Physical iPhone acceptance: results NOT received
+
+At closure, no iPhone test result had been supplied (no file, no issue, no commit), so physical-device acceptance is **not validated**, and no defect from it could be confirmed or fixed. The checklist stays available:
+
+#### Checklist for the owner's iPhone (not done by me)
 
 1. Open the URL in Safari: the overview appears, no error.
 2. Share → *Add to Home Screen*: the SENTINEL icon appears. Open it: it runs full screen.

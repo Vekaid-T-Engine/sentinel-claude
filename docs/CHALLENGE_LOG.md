@@ -16,7 +16,7 @@
 | Active time | Build ≈ 75 min (13:08–13:48, 17:58–18:33). Deployment ≈ 70 min (18:34–20:30, excluding waits for the owner) |
 | Competitor's work | Not consulted |
 | Publication | https://vekaid-t-engine.github.io/sentinel-claude/, repository https://github.com/Vekaid-T-Engine/sentinel-claude, deployed by CI only when gate + Chromium + WebKit are green |
-| Final commit | The SHA of `main` on GitHub, also stated in the delivery report |
+| Final commit | Frozen at closure: the `main` commit that adds `docs/FINAL_REPORT.md` (SHA given in the closure message and visible on GitHub). App/deploy verified on `a72024b` |
 
 ## Blockers and how they were handled
 
@@ -54,6 +54,21 @@
 | 20:01 | 13893fb | 1.0.4: anti-clickjacking guard (found on the live host) |
 | 20:08 | 34c399d | **Mistake**: pushed while one local test was red. CI blocked the deployment. Fixed in a4878f0 |
 | 20:14 | a4878f0 | CI fully green, deployed, public URL verified 23/24 |
+| 20:3x | c3e119d | Delivery of 1.0.4 (report, self-assessment 83/100) |
+
+## Post-delivery interventions (closure, 2026-11-29)
+
+| # | Commit | Intervention | Application changed? |
+|---|---|---|---|
+| P1 | 25cc0ab | `verify-public` CI job (Chromium + WebKit) after each deployment, including an HTTP → HTTPS redirect check that this environment's HTTPS-only proxy could not perform. Engine-aware verifier | No (tooling only) |
+| P2 | a72024b | Verifier: the WebKit screenshot CSP artefact is ignored only during the capture window, as in the e2e suite. Without this, WebKit public verification failed on that artefact | No (tooling only) |
+| P3 | final | Closure documents: FINAL_REPORT.md, evidence, archived log | No |
+
+**iPhone acceptance**: no results were received, so no blocking defect was confirmed and **no application code was changed after delivery**. The deployed app is still version 1.0.4.
+
+## Archive
+
+This file is the archived challenge log (decisions, timeline, interventions, mistakes, blockers). The raw Claude Code session transcript is not published in the repository because it contains private account context. It remains available in the owner's Claude Code session.
 
 ## Self-assessment against the challenge rubric (evidence in EVIDENCE.md)
 
