@@ -1,0 +1,178 @@
+
+/home/user/sentinel/js/app.js
+  35:17  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+
+/home/user/sentinel/js/backup.js
+   16:5    warning  Generic Object Injection Sink               security/detect-object-injection
+   16:20   warning  Generic Object Injection Sink               security/detect-object-injection
+   16:72   warning  Generic Object Injection Sink               security/detect-object-injection
+   27:77   warning  Generic Object Injection Sink               security/detect-object-injection
+   27:99   warning  Generic Object Injection Sink               security/detect-object-injection
+   27:106  warning  Generic Object Injection Sink               security/detect-object-injection
+   67:24   warning  Function Call Object Injection Sink         security/detect-object-injection
+   68:9    warning  Generic Object Injection Sink               security/detect-object-injection
+   76:25   warning  Generic Object Injection Sink               security/detect-object-injection
+   77:17   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+   77:17   warning  Generic Object Injection Sink               security/detect-object-injection
+   80:41   warning  Generic Object Injection Sink               security/detect-object-injection
+   95:5    warning  Generic Object Injection Sink               security/detect-object-injection
+   96:25   warning  Generic Object Injection Sink               security/detect-object-injection
+   97:17   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+   97:17   warning  Generic Object Injection Sink               security/detect-object-injection
+   98:19   warning  Function Call Object Injection Sink         security/detect-object-injection
+  105:7    warning  Generic Object Injection Sink               security/detect-object-injection
+  108:82   warning  Generic Object Injection Sink               security/detect-object-injection
+
+/home/user/sentinel/js/db.js
+   53:52  warning  Generic Object Injection Sink  security/detect-object-injection
+   82:7   warning  Generic Object Injection Sink  security/detect-object-injection
+  111:23  warning  Generic Object Injection Sink  security/detect-object-injection
+
+/home/user/sentinel/js/dom.js
+  17:64  warning  Generic Object Injection Sink  security/detect-object-injection
+  35:53  warning  Unsafe Regular Expression      security/detect-unsafe-regex
+
+/home/user/sentinel/js/i18n.js
+  589:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  589:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  589:37  warning  Generic Object Injection Sink        security/detect-object-injection
+  590:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  590:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  591:66  warning  Function Call Object Injection Sink  security/detect-object-injection
+
+/home/user/sentinel/js/integrity.js
+  12:19  warning  Generic Object Injection Sink  security/detect-object-injection
+  57:21  warning  Generic Object Injection Sink  security/detect-object-injection
+
+/home/user/sentinel/js/model.js
+   28:16  warning  Unsafe Regular Expression            security/detect-unsafe-regex
+  107:23  warning  Function Call Object Injection Sink  security/detect-object-injection
+  109:5   warning  Generic Object Injection Sink        security/detect-object-injection
+  112:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  113:28  warning  Generic Object Injection Sink        security/detect-object-injection
+  114:32  warning  Generic Object Injection Sink        security/detect-object-injection
+  115:3   warning  Generic Object Injection Sink        security/detect-object-injection
+  119:13  warning  Generic Object Injection Sink        security/detect-object-injection
+  119:41  warning  Generic Object Injection Sink        security/detect-object-injection
+  119:72  warning  Generic Object Injection Sink        security/detect-object-injection
+  120:28  warning  Generic Object Injection Sink        security/detect-object-injection
+  121:3   warning  Generic Object Injection Sink        security/detect-object-injection
+  125:19  warning  Function Call Object Injection Sink  security/detect-object-injection
+  126:20  warning  Generic Object Injection Sink        security/detect-object-injection
+  127:3   warning  Generic Object Injection Sink        security/detect-object-injection
+  131:13  warning  Generic Object Injection Sink        security/detect-object-injection
+  131:41  warning  Generic Object Injection Sink        security/detect-object-injection
+  131:68  warning  Generic Object Injection Sink        security/detect-object-injection
+  133:19  warning  Generic Object Injection Sink        security/detect-object-injection
+  134:5   warning  Generic Object Injection Sink        security/detect-object-injection
+  137:22  warning  Generic Object Injection Sink        security/detect-object-injection
+  138:3   warning  Generic Object Injection Sink        security/detect-object-injection
+  142:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  142:47  warning  Generic Object Injection Sink        security/detect-object-injection
+  144:5   warning  Generic Object Injection Sink        security/detect-object-injection
+  145:5   warning  Generic Object Injection Sink        security/detect-object-injection
+  149:35  warning  Generic Object Injection Sink        security/detect-object-injection
+  150:33  warning  Generic Object Injection Sink        security/detect-object-injection
+  151:63  warning  Generic Object Injection Sink        security/detect-object-injection
+  152:3   warning  Generic Object Injection Sink        security/detect-object-injection
+
+/home/user/sentinel/js/prefs.js
+  11:48  warning  Generic Object Injection Sink        security/detect-object-injection
+  11:68  warning  Function Call Object Injection Sink  security/detect-object-injection
+  11:77  warning  Generic Object Injection Sink        security/detect-object-injection
+  11:86  warning  Generic Object Injection Sink        security/detect-object-injection
+
+/home/user/sentinel/js/sample.js
+  65:13   warning  Generic Object Injection Sink  security/detect-object-injection
+  70:105  warning  Generic Object Injection Sink  security/detect-object-injection
+  74:28   warning  Generic Object Injection Sink  security/detect-object-injection
+  74:65   warning  Generic Object Injection Sink  security/detect-object-injection
+  77:31   warning  Generic Object Injection Sink  security/detect-object-injection
+
+/home/user/sentinel/js/store.js
+   69:19  warning  Function Call Object Injection Sink  security/detect-object-injection
+   72:29  warning  Generic Object Injection Sink        security/detect-object-injection
+  105:77  warning  Generic Object Injection Sink        security/detect-object-injection
+  119:17  warning  Generic Object Injection Sink        security/detect-object-injection
+  122:42  warning  Generic Object Injection Sink        security/detect-object-injection
+  122:55  warning  Generic Object Injection Sink        security/detect-object-injection
+
+/home/user/sentinel/js/ui/forms.js
+   89:52  warning  Generic Object Injection Sink               security/detect-object-injection
+   96:20  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+  200:5   warning  Generic Object Injection Sink               security/detect-object-injection
+  213:51  warning  Generic Object Injection Sink               security/detect-object-injection
+  216:28  warning  Generic Object Injection Sink               security/detect-object-injection
+  218:16  warning  Function Call Object Injection Sink         security/detect-object-injection
+  223:51  warning  Generic Object Injection Sink               security/detect-object-injection
+  224:16  warning  Generic Object Injection Sink               security/detect-object-injection
+  225:18  warning  Function Call Object Injection Sink         security/detect-object-injection
+  233:17  warning  Function Call Object Injection Sink         security/detect-object-injection
+  238:55  warning  Generic Object Injection Sink               security/detect-object-injection
+  239:7   warning  Generic Object Injection Sink               security/detect-object-injection
+
+/home/user/sentinel/js/ui/views.js
+   18:29   warning  Generic Object Injection Sink               security/detect-object-injection
+   25:34   warning  Function Call Object Injection Sink         security/detect-object-injection
+  118:15   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+  272:14   warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+  421:89   warning  Generic Object Injection Sink               security/detect-object-injection
+  474:100  warning  Generic Object Injection Sink               security/detect-object-injection
+
+/home/user/sentinel/scripts/quality-gate.mjs
+  11:21  warning  Found readFileSync from package "node:fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  12:23  warning  Found readdirSync from package "node:fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
+  20:31  warning  Found existsSync from package "node:fs" with non literal argument at index 0    security/detect-non-literal-fs-filename
+  74:45  warning  Found existsSync from package "node:fs" with non literal argument at index 0    security/detect-non-literal-fs-filename
+  97:43  warning  Found statSync from package "node:fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+
+/home/user/sentinel/scripts/serve.mjs
+  50:24  warning  Found stat from package "node:fs/promises" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  55:24  warning  Found readFile from package "node:fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/home/user/sentinel/scripts/verify-deployment.cjs
+   9:26  warning  Unsafe Regular Expression                                                   security/detect-unsafe-regex
+  19:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  95:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/home/user/sentinel/tests/e2e/a11y-i18n.test.cjs
+   7:13  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
+  60:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  61:3   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/home/user/sentinel/tests/e2e/helpers.cjs
+  22:25  warning  Generic Object Injection Sink                     security/detect-object-injection
+  57:31  warning  Generic Object Injection Sink                     security/detect-object-injection
+  74:40  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+
+/home/user/sentinel/tests/e2e/links-backup.test.cjs
+  107:29  warning  Found readFileSync from package "fs" with non literal argument at index 0   security/detect-non-literal-fs-filename
+  127:7   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  149:5   warning  Found writeFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/home/user/sentinel/tests/e2e/mobile.test.cjs
+  16:48  warning  Variable Assigned to Object Injection Sink                              security/detect-object-injection
+  19:5   warning  Found mkdirSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/home/user/sentinel/tests/e2e/responsive-pwa.test.cjs
+   26:3   warning  Found mkdirSync from package "fs" with non literal argument at index 0     security/detect-non-literal-fs-filename
+  187:17  warning  Found statSync from package "fs" with non literal argument at index 0      security/detect-non-literal-fs-filename
+  193:18  warning  Found readFileSync from package "fs" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/home/user/sentinel/tests/unit/backup.test.mjs
+  14:22  warning  Function Call Object Injection Sink  security/detect-object-injection
+  14:35  warning  Function Call Object Injection Sink  security/detect-object-injection
+  21:15  warning  Generic Object Injection Sink        security/detect-object-injection
+  22:15  warning  Generic Object Injection Sink        security/detect-object-injection
+
+/home/user/sentinel/tests/unit/integrity-i18n.test.mjs
+  35:25   warning  Generic Object Injection Sink        security/detect-object-injection
+  45:69   warning  Function Call Object Injection Sink  security/detect-object-injection
+  50:66   warning  Generic Object Injection Sink        security/detect-object-injection
+  50:116  warning  Generic Object Injection Sink        security/detect-object-injection
+
+/home/user/sentinel/tests/unit/model.test.mjs
+  127:22  warning  Unsafe Regular Expression  security/detect-unsafe-regex
+
+✖ 129 problems (0 errors, 129 warnings)
+

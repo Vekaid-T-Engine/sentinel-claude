@@ -63,6 +63,7 @@
 | P1 | 25cc0ab | `verify-public` CI job (Chromium + WebKit) after each deployment, including an HTTP → HTTPS redirect check that this environment's HTTPS-only proxy could not perform. Engine-aware verifier | No (tooling only) |
 | P2 | a72024b | Verifier: the WebKit screenshot CSP artefact is ignored only during the capture window, as in the e2e suite. Without this, WebKit public verification failed on that artefact | No (tooling only) |
 | P3 | final | Closure documents: FINAL_REPORT.md, evidence, archived log | No |
+| P5 | af6b251 | Owner approved; PR #1 merged after its checks were green; 1.0.5 deployed and verified (CI + direct); service-worker update proven on the live site; evidence split into `archive/1.0.4/` (byte-identical to a313e20) and `1.0.5/` | No new change (merge of P4) |
 | P4 | branch `ux/recette-iphone-1` (1.0.5) | After the owner's first physical-iPhone feedback: readability and card density fixed (both confirmed by measurement, and the new tests fail on a313e20), iPhone acceptance suite added. Delivered as a pull request; `main`/the live site stay on the closure reference until the owner merges | **Yes** (CSS + card layout; no data/security change) |
 
 **iPhone acceptance**: no results were received, so no blocking defect was confirmed and **no application code was changed after delivery**. The deployed app is still version 1.0.4.

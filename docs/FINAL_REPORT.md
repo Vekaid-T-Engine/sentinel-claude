@@ -1,5 +1,7 @@
 # SENTINEL — Final report (Claude candidate, challenge closure)
 
+> **Version scope: 1.0.4, challenge reference, commit `a313e20`.** This report is kept as written at closure. Its `evidence/…` paths refer to the frozen copy in **`evidence/archive/1.0.4/`**. The later post-acceptance version 1.0.5 (now live) is documented separately in [REPORT_1.0.5.md](REPORT_1.0.5.md).
+
 Closed on 2026-11-29. This report consolidates results; details and raw outputs are in [EVIDENCE.md](EVIDENCE.md), [CHALLENGE_LOG.md](CHALLENGE_LOG.md) (archived log), [WORKFLOW_TRACEABILITY.md](WORKFLOW_TRACEABILITY.md) and `evidence/`.
 
 ## Deliverables

@@ -1,0 +1,206 @@
+
+> sentinel@1.0.5 test:e2e
+> node --test --test-concurrency=1 tests/e2e/*.test.cjs
+
+TAP version 13
+# Subtest: axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
+ok 1 - axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
+  ---
+  duration_ms: 12894.786656
+  type: 'test'
+  ...
+# Subtest: keyboard: skip link, focus on navigation, dialog focus trap and return
+ok 2 - keyboard: skip link, focus on navigation, dialog focus trap and return
+  ---
+  duration_ms: 494.580479
+  type: 'test'
+  ...
+# Subtest: French / English switching updates content, lang attribute and persists
+ok 3 - French / English switching updates content, lang attribute and persists
+  ---
+  duration_ms: 891.741813
+  type: 'test'
+  ...
+# Subtest: reduced motion disables animations and transitions
+ok 4 - reduced motion disables animations and transitions
+  ---
+  duration_ms: 540.117524
+  type: 'test'
+  ...
+# Subtest: CRUD persists across reload, with confirmation on delete
+ok 5 - CRUD persists across reload, with confirmation on delete
+  ---
+  duration_ms: 2455.04293
+  type: 'test'
+  ...
+# Subtest: invalid input is rejected inline and nothing is stored
+ok 6 - invalid input is rejected inline and nothing is stored
+  ---
+  duration_ms: 955.424543
+  type: 'test'
+  ...
+# Subtest: malicious text is rendered inert everywhere
+ok 7 - malicious text is rendered inert everywhere
+  ---
+  duration_ms: 1254.104212
+  type: 'test'
+  ...
+# Subtest: risk score boundaries shown in the form and on cards
+ok 8 - risk score boundaries shown in the form and on cards
+  ---
+  duration_ms: 3011.389145
+  type: 'test'
+  ...
+# Subtest: remediation task can be marked done and dashboard counts update
+ok 9 - remediation task can be marked done and dashboard counts update
+  ---
+  duration_ms: 955.048004
+  type: 'test'
+  ...
+# Subtest: [iPhone \#1] secondary text readable: nothing under 12 px, sentences ≥ 14 px
+ok 10 - [iPhone \#1] secondary text readable: nothing under 12 px, sentences ≥ 14 px
+  ---
+  duration_ms: 730.317966
+  type: 'test'
+  ...
+# Subtest: [iPhone \#2] cards are compact: badges only for status, at most one details line + one links line
+ok 11 - [iPhone \#2] cards are compact: badges only for status, at most one details line + one links line
+  ---
+  duration_ms: 639.534942
+  type: 'test'
+  ...
+# Subtest: [iPhone \#3] French everywhere: screens, forms with errors, dialogs, toasts, accessible names
+ok 12 - [iPhone \#3] French everywhere: screens, forms with errors, dialogs, toasts, accessible names
+  ---
+  duration_ms: 4910.315821
+  type: 'test'
+  ...
+# Subtest: [iPhone \#4] touch targets ≥ 44 px on screens AND in dialogs; axe clean on iPhone in French
+ok 13 - [iPhone \#4] touch targets ≥ 44 px on screens AND in dialogs; axe clean on iPhone in French
+  ---
+  duration_ms: 2816.321438
+  type: 'test'
+  ...
+# Subtest: [iPhone \#5/\#6] create, edit, delete by touch; data persists after reload (emulated)
+ok 14 - [iPhone \#5/\#6] create, edit, delete by touch; data persists after reload (emulated)
+  ---
+  duration_ms: 2316.749145
+  type: 'test'
+  ...
+# Subtest: linked records stay consistent through edits and deletions
+ok 15 - linked records stay consistent through edits and deletions
+  ---
+  duration_ms: 3607.618576
+  type: 'test'
+  ...
+# Subtest: backup round-trip and invalid backups leave data unchanged
+ok 16 - backup round-trip and invalid backups leave data unchanged
+  ---
+  duration_ms: 5729.983091
+  type: 'test'
+  ...
+# Subtest: iPhone SE (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 17 - iPhone SE (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5648.943656
+  type: 'test'
+  ...
+# Subtest: iPhone 13 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 18 - iPhone 13 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5724.610425
+  type: 'test'
+  ...
+# Subtest: Pixel 7 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 19 - Pixel 7 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5688.159641
+  type: 'test'
+  ...
+# Subtest: iPad Mini (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 20 - iPad Mini (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+  ---
+  duration_ms: 5708.196025
+  type: 'test'
+  ...
+# Subtest: no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
+ok 21 - no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
+  ---
+  duration_ms: 40249.903903
+  type: 'test'
+  ...
+# Subtest: dark theme and French screenshots (evidence)
+ok 22 - dark theme and French screenshots (evidence)
+  ---
+  duration_ms: 6451.626039
+  type: 'test'
+  ...
+# Subtest: manifest and icons are valid and served
+ok 23 - manifest and icons are valid and served
+  ---
+  duration_ms: 310.607344
+  type: 'test'
+  ...
+# Subtest: works offline after first successful load (service worker), data intact
+ok 24 - works offline after first successful load (service worker), data intact
+  ---
+  duration_ms: 2099.289337
+  type: 'test'
+  ...
+# Subtest: security headers served by the local server; no third-party requests
+ok 25 - security headers served by the local server; no third-party requests
+  ---
+  duration_ms: 613.407758
+  type: 'test'
+  ...
+# Subtest: printable report: print stylesheet hides app chrome; PDF and Markdown generated
+ok 26 - printable report: print stylesheet hides app chrome; PDF and Markdown generated
+  ---
+  duration_ms: 1571.216998
+  type: 'test'
+  ...
+# Subtest: [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
+ok 27 - [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
+  ---
+  duration_ms: 31161.026067
+  type: 'test'
+  ...
+# Subtest: [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
+ok 28 - [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
+  ---
+  duration_ms: 692.70883
+  type: 'test'
+  ...
+# Subtest: [R4] "Mark done" keeps keyboard focus on the same record
+ok 29 - [R4] "Mark done" keeps keyboard focus on the same record
+  ---
+  duration_ms: 612.807241
+  type: 'test'
+  ...
+# Subtest: [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
+ok 30 - [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
+  ---
+  duration_ms: 295.170701
+  type: 'test'
+  ...
+# Subtest: [R8] a save in another tab never wipes text being typed; it is applied on blur
+ok 31 - [R8] a save in another tab never wipes text being typed; it is applied on blur
+  ---
+  duration_ms: 1268.237438
+  type: 'test'
+  ...
+# Subtest: [R9] refuses to render inside a frame even when the host sends no anti-framing headers (GitHub Pages)
+ok 32 - [R9] refuses to render inside a frame even when the host sends no anti-framing headers (GitHub Pages)
+  ---
+  duration_ms: 338.411327
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154201.435556

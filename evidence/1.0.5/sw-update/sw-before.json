@@ -1,0 +1,19 @@
+[
+  {
+    "t": "2026-11-29T19:45:31.372Z",
+    "k": "before",
+    "v": {
+      "htmlVersion": "1.0.4",
+      "controller": "https://vekaid-t-engine.github.io/sentinel-claude/sw.js",
+      "caches": [
+        "sentinel-shell-1.0.4"
+      ],
+      "assets": [
+        "Installed-before-update asset"
+      ],
+      "toast": [
+        "Saved ✓"
+      ]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+PASS  index.html served with version meta  [1.0.5]
+PASS  200 /  [200 text/html; charset=utf-8]
+PASS  200 index.html  [200 text/html; charset=utf-8]
+PASS  200 manifest.webmanifest  [200 application/manifest+json; charset=utf-8]
+PASS  200 sw.js  [200 application/javascript; charset=utf-8]
+PASS  200 css/app.css?v=  [200 text/css; charset=utf-8]
+PASS  200 js/app.js?v=  [200 application/javascript; charset=utf-8]
+PASS  200 js/model.js  [200 application/javascript; charset=utf-8]
+PASS  200 js/backup.js  [200 application/javascript; charset=utf-8]
+PASS  200 icons/icon-192.png  [200 image/png]
+PASS  200 icons/icon-512.png  [200 image/png]
+PASS  200 icons/icon-maskable-512.png  [200 image/png]
+PASS  200 icons/apple-touch-icon.png  [200 image/png]
+PASS  HTTP redirects to HTTPS  [301 → https://vekaid-t-engine.github.io/sentinel-claude/]
+PASS  robots noindex meta present (private tool)
+PASS  no repository internals published
+PASS  manifest start_url/scope relative
+PASS  app boots on public URL  [Overview]
+PASS  CSP meta enforced (no unsafe-*)
+PASS  service worker registered
+SKIP  offline reload works with data intact  [offline + service worker not supported by Playwright WebKit on Linux]
+PASS  refuses to render inside a third-party frame
+PASS  no JS errors
+PASS  no third-party requests
+23/24 deployment checks passed, 0 failed, 1 not verifiable here

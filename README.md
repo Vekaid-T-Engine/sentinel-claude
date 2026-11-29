@@ -78,7 +78,7 @@ docs/                   architecture, workflow traceability, evidence, challenge
 evidence/               raw reports: axe, Lighthouse, ZAP, ESLint, npm audit, screenshots, PDF
 ```
 
-**Challenge closure:** [Final report](docs/FINAL_REPORT.md)
+**Versions:** 1.0.4 = challenge reference (`a313e20`, [final report](docs/FINAL_REPORT.md), `evidence/archive/1.0.4/`) · 1.0.5 = post-user-acceptance, live ([report](docs/REPORT_1.0.5.md), `evidence/1.0.5/`)
 
 More: [ARCHITECTURE](docs/ARCHITECTURE.md) · [SECURITY](SECURITY.md) · [Release notes](RELEASE_NOTES.md) · [Workflow traceability](docs/WORKFLOW_TRACEABILITY.md) · [Challenge log](docs/CHALLENGE_LOG.md)
 
