@@ -75,3 +75,38 @@ jobs:
           git add -A
           git commit -q -m "Deploy ${GITHUB_SHA} (gate + chromium + webkit green)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+  verify-public:
+    # Independent check of what is actually served after each deployment (incl. HTTP -> HTTPS redirect).
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Wait until GitHub Pages serves this commit's version
+        run: |
+          v=$(node -p "require('./package.json').version")
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          echo "URL=$url" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do
+            curl -fsS "${url}index.html?ci=$GITHUB_RUN_ID-$i" | grep -q "content=\"$v\"" && exit 0
+            sleep 10
+          done
+          echo "version $v not served"; exit 1
+      - name: HTTP to HTTPS redirect
+        run: |
+          curl -sS -o /dev/null -D - "${URL/https:/http:}" | tee headers.txt
+          grep -Eq '^HTTP/[0-9.]+ 30[18]' headers.txt
+          grep -Eiq '^location: https://' headers.txt
+      - name: Public deployment verification (${{ matrix.browser }})
+        run: node scripts/verify-deployment.cjs "$URL" deployment-ci-${{ matrix.browser }}
+        env:
+          BROWSER: ${{ matrix.browser }}

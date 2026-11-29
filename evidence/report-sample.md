@@ -1,6 +1,6 @@
 # Security report — SENTINEL
 
-Generated on 28 Nov 2026 from data stored on this device.
+Generated on 29 Nov 2026 from data stored on this device.
 
 > This report contains fictional sample data.
 
@@ -25,16 +25,16 @@ Generated on 28 Nov 2026 from data stored on this device.
 
 | Date | Severity | Item | Status |
 | --- | --- | --- | --- |
-| 27 Nov 2026 | Low | Unknown device on Wi-Fi | Investigating |
+| 28 Nov 2026 | Low | Unknown device on Wi-Fi | Investigating |
 
 ## Open remediation tasks
 
 | Due date | Item | Risk | Status | Owner |
 | --- | --- | --- | --- | --- |
-| 25 Nov 2026 | Turn on full-disk encryption | Laptop lost or stolen | To do | Office manager |
-| 5 Dec 2026 | Enable multi-factor authentication on e-mail | Phishing leads to account takeover | In progress | Owner |
-| 12 Dec 2026 | Set up weekly offline backup | Ransomware on shared drive | To do | Owner |
-| 19 Dec 2026 | Run a 15-minute phishing awareness session | Phishing leads to account takeover | To do | Office manager |
+| 26 Nov 2026 | Turn on full-disk encryption | Laptop lost or stolen | To do | Office manager |
+| 6 Dec 2026 | Enable multi-factor authentication on e-mail | Phishing leads to account takeover | In progress | Owner |
+| 13 Dec 2026 | Set up weekly offline backup | Ransomware on shared drive | To do | Owner |
+| 20 Dec 2026 | Run a 15-minute phishing awareness session | Phishing leads to account takeover | To do | Office manager |
 
 ## Asset inventory
 

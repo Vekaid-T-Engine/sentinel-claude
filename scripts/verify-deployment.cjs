@@ -1,6 +1,8 @@
 // Verifies a PUBLIC deployment of SENTINEL (read-only checks + an in-browser journey on a fresh profile).
 // Usage: node scripts/verify-deployment.cjs https://<owner>.github.io/<repo>/  → writes evidence/deployment/report.json
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+
+const ENGINE = process.env.BROWSER === 'webkit' ? 'webkit' : 'chromium';
 const fs = require('fs');
 const path = require('path');
 
@@ -44,7 +46,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
 
   // Use the environment's HTTPS proxy when one is configured (TLS verification stays on).
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const browser = await chromium.launch(proxy && !local ? { proxy: { server: proxy } } : {});
+  const browser = await playwright[ENGINE].launch(proxy && !local ? { proxy: { server: proxy } } : {});
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   const errors = [];
@@ -57,26 +59,35 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
   check('app boots on public URL', true, await page.locator('#page-title').textContent());
   const csp = await page.getAttribute('meta[http-equiv="Content-Security-Policy"]', 'content');
   check('CSP meta enforced (no unsafe-*)', csp && !/unsafe-/.test(csp));
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload();
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-  check('service worker controls the page', true);
+  const skip = (name, why) => { results.push({ name, ok: null, detail: why }); console.log(`SKIP  ${name}  [${why}]`); };
+  if (ENGINE === 'webkit') {
+    // Registration only: Playwright WebKit on Linux cannot emulate offline under a service worker.
+    check('service worker registered', await page.evaluate(async () => Boolean(await navigator.serviceWorker.ready)));
+  } else {
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    check('service worker controls the page', true);
+  }
   // CRUD on the public URL (data stays in this throwaway browser profile)
   await page.getByRole('button', { name: /Add a first asset|Ajouter un premier actif/ }).click();
   await page.locator('#form-dialog input[name=name]').fill('Deployment check asset');
   await page.locator('#form-dialog button[type=submit]').click();
   await page.goto(`${base}#/assets`);
   await page.getByRole('heading', { name: 'Deployment check asset' }).waitFor();
-  await context.setOffline(true);
-  for (const r of ['', 'assets', 'report', 'data']) {
+  if (ENGINE === 'webkit') skip('offline reload works with data intact', 'offline + service worker not supported by Playwright WebKit on Linux');
+  else await context.setOffline(true);
+  for (const r of ENGINE === 'webkit' ? [] : ['', 'assets', 'report', 'data']) {
     await page.goto(`${base}#/${r}`);
     await page.reload();
     await page.waitForSelector('#page-title');
   }
   await page.goto(`${base}#/assets`);
   await page.getByRole('heading', { name: 'Deployment check asset' }).waitFor();
-  check('offline reload works with data intact', true);
-  await context.setOffline(false);
+  if (ENGINE !== 'webkit') {
+    check('offline reload works with data intact', true);
+    await context.setOffline(false);
+  }
   // Anti-clickjacking: a third-party page framing the app must get a refusal, not the UI.
   const attacker = await (await browser.newContext()).newPage(); // separate context = third-party site
   await attacker.setContent(`<iframe id="f" src="${base}" width="390" height="600"></iframe>`);
@@ -86,12 +97,12 @@ const check = (name, ok, detail = '') => { results.push({ name, ok: Boolean(ok),
   await attacker.close();
   await page.goto(`${base}#/`);
   await page.waitForTimeout(4000);
-  await page.screenshot({ path: path.join(OUT, 'public-url-390.png') });
+  await page.screenshot({ path: path.join(OUT, `public-url-390-${ENGINE}.png`), caret: 'initial' });
   check('no JS errors', errors.filter((e) => !/INTERNET_DISCONNECTED/.test(e)).length === 0, errors.join(' | '));
   check('no third-party requests', external.length === 0, external.join(', '));
   await browser.close();
 
-  const report = { base, version, checkedAt: new Date().toISOString(), results, headers };
+  const report = { base, engine: ENGINE, version, checkedAt: new Date().toISOString(), results, headers };
   fs.writeFileSync(path.join(OUT, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
   const failed = results.filter((r) => r.ok === false).length;
   const skipped = results.filter((r) => r.ok === null).length;
