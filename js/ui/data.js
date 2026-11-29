@@ -7,7 +7,7 @@ import { loadAll } from '../db.js';
 import { readPrefs } from '../prefs.js';
 import { pageHeader, button, toast, confirmDialog, download } from './components.js';
 
-export const VERSION = '1.0.4';
+export const VERSION = '1.0.5';
 
 // Restore outcome survives the re-render triggered by the store update (shown once).
 let flash = null;

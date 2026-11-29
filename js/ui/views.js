@@ -230,9 +230,9 @@ function cardActions(collection, rec, extra = []) {
   return h('div', { class: 'card-actions' },
     extra,
     h('button', { type: 'button', class: 'btn btn-small btn-ghost', 'aria-label': t('list.editNamed', { name }), 'data-key': `edit-${rec.id}`, on: { click: () => openForm(collection, { record: rec }) } },
-      icon('edit'), h('span', { text: t('list.edit') })),
+      icon('edit'), h('span', { class: 'label-wide', text: t('list.edit') })),
     h('button', { type: 'button', class: 'btn btn-small btn-ghost btn-danger-text', 'aria-label': t('list.deleteNamed', { name }), 'data-key': `del-${rec.id}`, on: { click: () => askDelete(collection, rec) } },
-      icon('trash'), h('span', { text: t('list.delete') })));
+      icon('trash'), h('span', { class: 'label-wide', text: t('list.delete') })));
 }
 
 async function askDelete(collection, rec) {
@@ -257,12 +257,17 @@ async function askDelete(collection, rec) {
   }
 }
 
-function card(rec, { title, meta = [], text, side, actions, cls = '' }) {
+// Card anatomy (iPhone acceptance, 1.0.5): status badges only, then ONE plain details line and
+// one optional links line, instead of a wall of tags.
+function card(rec, { title, badges = [], details = [], links = [], text, side, actions, cls = '' }) {
   const id = `card-${rec.id}`;
+  const line = (parts, c) => (parts.filter(Boolean).length ? h('p', { class: c, text: parts.filter(Boolean).join(' · ') }) : null);
   return h('article', { class: `card ${cls}`.trim(), 'aria-labelledby': id },
+    h('h2', { id, class: 'card-title', text: title }),
     h('div', { class: 'card-main' },
-      h('h2', { id, class: 'card-title', text: title }),
-      h('div', { class: 'meta' }, sampleTag(rec), meta),
+      h('div', { class: 'meta' }, sampleTag(rec), badges),
+      line(details, 'card-details num'),
+      line(links, 'card-links'),
       text ? h('p', { class: 'card-text', text }) : null),
     side ? h('div', { class: 'card-side' }, side) : null,
     actions);
@@ -288,7 +293,8 @@ export function assets(root, params) {
       const n = s.risks.filter((r) => r.assetIds.includes(a.id)).length;
       return card(a, {
         title: a.name,
-        meta: [levelBadge(a.criticality), tag(t(`assetType.${a.type}`)), a.owner ? tag(a.owner, 'tag-plain') : null, n ? tag(t('assets.linkedRisks', { n }), 'tag-plain') : null],
+        badges: [levelBadge(a.criticality)],
+        details: [t(`assetType.${a.type}`), a.owner, n ? t('assets.linkedRisks', { n }) : null],
         text: a.notes,
         actions: cardActions('assets', a),
       });
@@ -326,13 +332,9 @@ export function risks(root, params) {
         title: r.title,
         cls: r.status === 'closed' ? 'card-muted' : '',
         side: scoreChip(r),
-        meta: [
-          tag(t(`riskStatus.${r.status}`)), tag(t(`treatment.${r.treatment}`), 'tag-plain'),
-          h('span', { class: 'tag tag-plain num', text: `P${r.likelihood} × I${r.impact}`, title: `${t('f.likelihood')} × ${t('f.impact')}` }),
-          r.owner ? tag(r.owner, 'tag-plain') : null,
-          tag(tasks.length ? t('risks.tasks', { done, total: tasks.length }) : t('risks.noTask'), tasks.length ? 'tag-plain' : 'tag-warn'),
-          ...assetsN.map((n) => tag(n, 'tag-link')),
-        ],
+        badges: [tag(t(`riskStatus.${r.status}`)), tasks.length ? null : tag(t('risks.noTask'), 'tag-warn')],
+        details: [t(`treatment.${r.treatment}`), `P${r.likelihood} × I${r.impact}`, r.owner, tasks.length ? t('risks.tasks', { done, total: tasks.length }) : null],
+        links: assetsN.length ? [t('list.linkedAssets', { list: assetsN.join(', ') })] : [],
         text: r.description,
         actions: cardActions('risks', r, [
           h('button', { type: 'button', class: 'btn btn-small btn-ghost', 'data-key': `task-${r.id}`, on: { click: () => openForm('tasks', { preset: { riskId: r.id } }) } },
@@ -355,11 +357,11 @@ export function incidents(root, params) {
     card: (x) => card(x, {
       title: x.title,
       cls: x.status === 'resolved' ? 'card-muted' : '',
-      meta: [
-        h('time', { class: 'tag tag-plain num', datetime: x.occurredOn, text: formatDate(x.occurredOn) }),
-        levelBadge(x.severity), tag(t(`incidentStatus.${x.status}`)),
-        ...linkedNames(x.assetIds, 'assets').map((n) => tag(n, 'tag-link')),
-        ...linkedNames(x.riskIds, 'risks').map((n) => tag(n, 'tag-link')),
+      badges: [levelBadge(x.severity), tag(t(`incidentStatus.${x.status}`))],
+      details: [formatDate(x.occurredOn)],
+      links: [
+        linkedNames(x.assetIds, 'assets').length ? t('list.linkedAssets', { list: linkedNames(x.assetIds, 'assets').join(', ') }) : null,
+        linkedNames(x.riskIds, 'risks').length ? t('list.linkedRisks', { list: linkedNames(x.riskIds, 'risks').join(', ') }) : null,
       ],
       text: [x.description, x.actions].filter(Boolean).join('\n'),
       actions: cardActions('incidents', x),
@@ -390,13 +392,9 @@ export function tasks(root, params) {
         title: x.title,
         cls: x.status === 'done' ? 'card-muted card-done' : '',
         side: risk ? scoreChip(risk) : null,
-        meta: [
-          tag(t(`taskStatus.${x.status}`), x.status === 'done' ? 'tag-ok' : ''),
-          overdue ? tag(t('tasks.overdue'), 'tag-danger') : null,
-          x.dueDate ? h('time', { class: 'tag tag-plain num', datetime: x.dueDate, text: t('tasks.due', { date: formatDate(x.dueDate) }) }) : null,
-          x.owner ? tag(x.owner, 'tag-plain') : null,
-          risk ? tag(t('tasks.forRisk', { name: risk.title }), 'tag-link') : null,
-        ],
+        badges: [tag(t(`taskStatus.${x.status}`), x.status === 'done' ? 'tag-ok' : ''), overdue ? tag(t('tasks.overdue'), 'tag-danger') : null],
+        details: [x.dueDate ? t('tasks.due', { date: formatDate(x.dueDate) }) : null, x.owner],
+        links: risk ? [t('tasks.forRisk', { name: risk.title })] : [],
         text: x.notes,
         actions: cardActions('tasks', x, doneBtn ? [doneBtn] : []),
       });

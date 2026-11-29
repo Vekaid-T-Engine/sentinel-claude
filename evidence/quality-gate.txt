@@ -1,5 +1,5 @@
 
-> sentinel@1.0.4 gate
+> sentinel@1.0.5 gate
 > node scripts/quality-gate.mjs
 
 PASS  file present: index.html
@@ -20,12 +20,12 @@ PASS  no inline <script> bodies, style attributes or on* handlers in HTML
 PASS  referrer policy no-referrer
 PASS  target=_blank links carry rel=noopener
 PASS  no external URLs in shipped files
-PASS  version consistent (package, index meta, asset query, sw, data.js)  [1.0.4]
+PASS  version consistent (package, index meta, asset query, sw, data.js)  [1.0.5]
 PASS  service worker precaches every shipped asset
 PASS  service worker references only existing files
 PASS  every literal i18n key used exists in FR and EN
-PASS  size budget js total ≤ 125000 B  [124177 B]
-PASS  size budget css ≤ 40000 B  [30883 B]
+PASS  size budget js total ≤ 125000 B  [124513 B]
+PASS  size budget css ≤ 40000 B  [31557 B]
 PASS  size budget index.html ≤ 16000 B  [9139 B]
 PASS  size budget icons ≤ 120000 B  [77556 B]
 PASS  no runtime dependencies (package.json "dependencies" empty)

@@ -1,6 +1,6 @@
 {
   "name": "sentinel",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "SENTINEL — offline-first bilingual PWA for small business cybersecurity management",
   "type": "module",

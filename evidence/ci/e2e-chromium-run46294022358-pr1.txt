@@ -1,0 +1,36 @@
+ok 1 - axe-core: no WCAG A/AA violations on every screen, light and dark, empty and filled, with dialogs
+ok 2 - keyboard: skip link, focus on navigation, dialog focus trap and return
+ok 3 - French / English switching updates content, lang attribute and persists
+ok 4 - reduced motion disables animations and transitions
+ok 5 - CRUD persists across reload, with confirmation on delete
+ok 6 - invalid input is rejected inline and nothing is stored
+ok 7 - malicious text is rendered inert everywhere
+ok 8 - risk score boundaries shown in the form and on cards
+ok 9 - remediation task can be marked done and dashboard counts update
+ok 10 - [iPhone \#1] secondary text readable: nothing under 12 px, sentences ≥ 14 px
+ok 11 - [iPhone \#2] cards are compact: badges only for status, at most one details line + one links line
+ok 12 - [iPhone \#3] French everywhere: screens, forms with errors, dialogs, toasts, accessible names
+ok 13 - [iPhone \#4] touch targets ≥ 44 px on screens AND in dialogs; axe clean on iPhone in French
+ok 14 - [iPhone \#5/\#6] create, edit, delete by touch; data persists after reload (emulated)
+ok 15 - linked records stay consistent through edits and deletions
+ok 16 - backup round-trip and invalid backups leave data unchanged
+ok 17 - iPhone SE (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 18 - iPhone 13 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 19 - Pixel 7 (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 20 - iPad Mini (emulated): touch journey, no overflow, tap targets ≥ 44 px, offline
+ok 21 - no horizontal overflow at 320/390/430/768/1440 px on every screen and in dialogs
+ok 22 - dark theme and French screenshots (evidence)
+ok 23 - manifest and icons are valid and served
+ok 24 - works offline after first successful load (service worker), data intact
+ok 25 - security headers served by the local server; no third-party requests
+ok 26 - printable report: print stylesheet hides app chrome; PDF and Markdown generated
+ok 27 - [R1/R2] two tabs: no lost records, no dangling links, no resurrection; other tab updates live
+ok 28 - [R3] status filter: unknown URL value ignored; matrix cell resets a previous status filter
+ok 29 - [R4] "Mark done" keeps keyboard focus on the same record
+ok 30 - [R5/R6/R7] local-date file names, inert Markdown, 400 on malformed URL
+ok 31 - [R8] a save in another tab never wipes text being typed; it is applied on blur
+ok 32 - [R9] refuses to render inside a frame even when the host sends no anti-framing headers (GitHub Pages)
+# tests 32
+# pass 32
+# fail 0
+# skipped 0
