@@ -38,7 +38,7 @@ Points 5–8 are **not declared validated**, as the owner requested.
 ## Non-regression
 
 - Local: Quality Gate 27/27, unit 37/37, e2e **32/32** on Chromium (27 previous + 5 new iPhone tests), ESLint 0 errors.
-- CI on the pull request (Chromium + WebKit): see the PR checks. Results are recorded in `evidence/ci/` after the run.
+- CI on pull request #1 (run 46294022358, commit before this note): gate ✓, **Chromium 32/32**, **WebKit 31/32 + 1 skipped** (offline + service worker, a Playwright WebKit/Linux limit). The 5 iPhone acceptance tests pass on **both** engines. Deploy and public verification were skipped (PR, by design). Logs: `evidence/ci/e2e-chromium-run46294022358-pr1.txt`, `evidence/ci/e2e-webkit-run46294022358-pr1.txt`.
 - Visual check: risk and task lists in light and dark mode at iPhone 13 size.
 
 ## Protocol for the next physical-iPhone round (points 5–8)
